@@ -115,3 +115,99 @@ End with a brief introduction to Chapter 4: Encoding and Decoding, where we will
 ### Results
 
 Created and linked [Chapter 3](vocabulary.md). It explains all sections of the example and compares the six character IDs with the three IDs for manually supplied merged tokens. Deno confirmed that both sequences restore `banana` and that adding `an` twice returns the same ID. The chapter ends with a preview of encoding and decoding with BPE rules.
+
+## Chapter 4: Learning BPE Rules for Encoding and Decoding
+
+**Date** December 2, 2026
+
+**Purpose** Share the existing BPE functions and use them to learn the rules in the encoding example.
+
+### Original prompt
+
+`````text
+We are continuing Chapter 4 of AIGuide: Encoding and Decoding.
+
+
+
+Read `README.md`, `tokens.md`, `vocabulary.md`, `prompts.md`, and the current JavaScript examples.
+
+### 1. Create examples/bpe.js
+
+Extract the five existing functions from `examples/tokens.js`:
+
+- pairs()
+- countPairs()
+- bestPair()
+- merge()
+- train()
+
+Preserve their existing algorithms and parameter names. Remove console logging from the reusable functions.
+
+
+
+Export all five functions using standard JavaScript ES modules.
+
+
+
+Do not include demonstration code in bpe.js.
+
+### 2. Update examples/encoding.js
+
+Import the necessary functions:
+```javascript
+import { train, merge } from './bpe.js'
+```
+
+Remove the local merge() function and replace the manually supplied rules with:
+```javascript
+const text = 'banana'
+const { rules } = train([...text], 2, 1)
+```
+
+Add a console.log showing the learned rules.
+
+
+
+Preserve the existing vocabulary, encode(), decode(), and demonstration code.
+
+### 3. Verify
+
+Run the example using Deno and verify that:
+
+- The learned rules are ["a,n", "b,an"].
+- The vocabulary is ["b", "a", "n", "an", "ban"].
+- Encoding banana produces [4, 3, 1].
+- Decoding those IDs produces banana.
+
+### 4. Preserve our earlier chapters
+
+Leave tokens.js and vocabulary.js unchanged so that the earlier chapters remain self-contained.
+
+
+
+Preserve my recent changes to bytes.js.
+
+
+
+Do not create encoding.md yet. We will review the implementation together first.
+
+### 5. Record and publish
+
+Append this complete prompt and a summary of its results to prompts.md.
+
+
+
+Commit and push the changes to GitHub.
+
+
+
+Report the changed files and Deno console output.
+
+
+
+As always, use plain JavaScript, no external dependencies, and favor simplicity and readability.
+````
+
+### Results
+
+Extracted the five BPE functions into [examples/bpe.js](examples/bpe.js) and used them in [examples/encoding.js](examples/encoding.js). Deno confirmed the learned rules `["a,n", "b,an"]`, the vocabulary `["b", "a", "n", "an", "ban"]`, and the round trip from `banana` to `[4, 3, 1]` and back.
