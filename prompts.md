@@ -409,3 +409,29 @@ Append this prompt and its results to prompts.md, then commit and push to GitHub
 ### Results
 
 Updated [the bytes example](examples/bytes.js) to print decimal bytes alongside eight-digit binary strings. [Chapter 1](bytes.md) shows the verified output, explains both JavaScript methods, and connects each leading byte and its continuation bytes to the UTF-8 pattern table.
+
+## Chapter 1: Displaying Binary Bytes Without Quotation Marks
+
+**Date** December 2, 2026
+
+**Purpose** Review and publish the manual updates to the binary byte display and its documentation.
+
+### Original prompt
+
+```text
+I have manually updated examples/bytes.js and bytes.md to display binary byte values without quotation marks.
+
+
+
+I have successfully tested bytes.js with Deno.
+
+- Review the changes and confirm that the Markdown code listings and output match bytes.js.
+- Append this prompt and a summary of the changes to prompts.md.
+- Commit and push to GitHub.
+
+Do not change the implementation or educational content unless you find an inconsistency.
+```
+
+### Results
+
+The [bytes example](examples/bytes.js) joins the eight-digit binary strings for display without quotation marks and preserves their leading zeros. Both updated code listings in [Chapter 1](bytes.md) match the script, and both output blocks match a fresh Deno run. The manual edits needed no corrections.

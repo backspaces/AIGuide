@@ -58,13 +58,13 @@ for (const text of ['a', 'è', 'é', '中', '😊']) {
 }
 ```
 
-| Character | UTF-8 bytes | Byte count |
-|---|---|---:|
-| a | 97 | 1 |
-| è | 195, 168 | 2 |
-| é | 195, 169 | 2 |
-| 中 | 228, 184, 173 | 3 |
-| 😊 | 240, 159, 152, 138 | 4 |
+| Character | UTF-8 bytes        | Byte count |
+| --------- | ------------------ | ---------: |
+| a         | 97                 |          1 |
+| è         | 195, 168           |          2 |
+| é         | 195, 169           |          2 |
+| 中        | 228, 184, 173      |          3 |
+| 😊        | 240, 159, 152, 138 |          4 |
 
 UTF-8 can represent all Unicode scalar values using just 256 possible byte values.
 
@@ -111,7 +111,7 @@ console.log('Decoded:', decode(bytes))
 for (const char of ['a', 'é', '€', '😀']) {
     const bytes = encode(char)
     const bits = bytes.map(byte => byte.toString(2).padStart(8, '0'))
-    console.log(char, bytes, bits)
+    console.log(char, bytes, `[${bits.join(', ')}]`)
 }
 ```
 
@@ -137,10 +137,10 @@ Bytes: [
   104, 195, 169,  63
 ]
 Decoded: Ciao, perché?
-a [ 97 ] [ "01100001" ]
-é [ 195, 169 ] [ "11000011", "10101001" ]
-€ [ 226, 130, 172 ] [ "11100010", "10000010", "10101100" ]
-😀 [ 240, 159, 152, 128 ] [ "11110000", "10011111", "10011000", "10000000" ]
+a [ 97 ] [01100001]
+é [ 195, 169 ] [11000011, 10101001]
+€ [ 226, 130, 172 ] [11100010, 10000010, 10101100]
+😀 [ 240, 159, 152, 128 ] [11110000, 10011111, 10011000, 10000000]
 ```
 
 The `Chars:` line spreads the text into 13 Unicode code points, including the comma, space, and question mark. Twelve code points use one UTF-8 byte each. The single code point `é` uses two bytes, `195` and `169`, for a total of 14 bytes.
@@ -169,18 +169,22 @@ The loop at the end of the example prints each byte in decimal and binary.
 for (const char of ['a', 'é', '€', '😀']) {
     const bytes = encode(char)
     const bits = bytes.map(byte => byte.toString(2).padStart(8, '0'))
-    console.log(char, bytes, bits)
+    console.log(char, bytes, `[${bits.join(', ')}]`)
 }
 ```
 
 ```text
-a [ 97 ] [ "01100001" ]
-é [ 195, 169 ] [ "11000011", "10101001" ]
-€ [ 226, 130, 172 ] [ "11100010", "10000010", "10101100" ]
-😀 [ 240, 159, 152, 128 ] [ "11110000", "10011111", "10011000", "10000000" ]
+a [ 97 ] [01100001]
+é [ 195, 169 ] [11000011, 10101001]
+€ [ 226, 130, 172 ] [11100010, 10000010, 10101100]
+😀 [ 240, 159, 152, 128 ] [11110000, 10011111, 10011000, 10000000]
 ```
 
-`byte.toString(2)` converts the number to a base-2 string. `padStart(8, '0')` adds leading zeros until the string is eight digits long, so you can see all eight bits of each byte. For example, decimal `97` becomes `1100001` and then `01100001`.
+`byte.toString(2)` converts the number to a base-2 string.
+
+`padStart(8, '0')` adds leading zeros until the string is eight digits long, so you can see all eight bits of each byte. For example, decimal `97` becomes `1100001` and then `01100001`.
+
+We use `bits.join(', ')` to display the binary strings without quotation marks while preserving their leading zeros.
 
 - `a` starts with `0`, matching `0xxxxxxx` for one byte.
 - `é` starts with `110`, matching `110xxxxx` for two bytes. Its second byte starts with `10`.
