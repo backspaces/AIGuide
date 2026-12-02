@@ -289,3 +289,82 @@ Do not change the JavaScript algorithms or begin implementing Chapter 5.
 ### Results
 
 Added [Chapter 4](encoding.md) with the complete encoding example, its limitations, and a preview of Vectors and Matrices. Updated [Chapter 1](bytes.md) to explain the 13 code points and 14 UTF-8 bytes in `Ciao, perché?` and linked Chapter 4 from the README and Chapter 3. Both source listings and console output blocks match the Deno examples, including the existing local JavaScript changes.
+
+## Chapter 1: Recognizing Multibyte UTF-8 Characters
+
+**Date** December 2, 2026
+
+**Purpose** Explain how UTF-8 marks the start and continuation of a code point and demonstrate all four byte lengths.
+
+### Original prompt
+
+`````text
+Update Chapter 1 of AIGuide to explain how UTF-8 handles characters requiring multiple bytes.
+
+
+
+Read the current bytes.md and examples/bytes.js.
+
+### Update bytes.md
+
+Add a section titled "How UTF-8 Recognizes Multibyte Characters."
+
+
+
+Explain:
+
+- UTF-8 uses fixed encoding rules rather than learned rules.
+- How TextEncoder and TextDecoder implement these rules.
+- How the leading bits identify the number of bytes in a Unicode code point.
+- The meaning of continuation bytes.
+
+Include this table:
+
+| Binary pattern | Meaning                         |
+| -------------- | ------------------------------- |
+| 0xxxxxxx       | One-byte character              |
+| 110xxxxx       | Start of a two-byte character   |
+| 1110xxxx       | Start of a three-byte character |
+| 11110xxx       | Start of a four-byte character  |
+| 10xxxxxx       | Continuation byte               |
+
+Use our existing example of é, represented by decimal bytes 195 and 169, or binary 11000011 and 10101001.
+
+
+
+Explain how the decoder recognizes that these two bytes belong together.
+
+### Update examples/bytes.js
+
+Append this simple demonstration:
+```javascript
+for (const char of ['a', 'é', '€', '😀']) {
+    console.log(char, encode(char))
+}
+```
+
+Run it with Deno and include the verified output in bytes.md.
+
+### Compare UTF-8 and BPE
+
+Briefly explain the distinction between:
+
+- UTF-8: fixed encoding rules.
+- BPE: merge rules learned from training text.
+
+Both represent text using integers, but for different purposes.
+
+### Finish
+
+- Preserve all existing educational content.
+- Update the source listing in bytes.md to match bytes.js.
+- Preserve clickable chapter navigation.
+- Append this complete prompt and a results summary to prompts.md.
+- Commit and push the changes to GitHub.
+
+Keep the explanation simple and consistent with our existing educational style.
+````
+
+### Results
+
+Updated [Chapter 1](bytes.md) with the leading-byte and continuation-byte patterns, a walkthrough of decoding `é`, and a comparison of UTF-8 and BPE. The example now prints UTF-8 sequences of one through four bytes. The chapter's full source listing and output match the script and its Deno output.

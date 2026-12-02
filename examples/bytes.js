@@ -16,3 +16,7 @@ console.log('Text:', text)
 console.log('Chars:', [...text])
 console.log('Bytes:', bytes)
 console.log('Decoded:', decode(bytes))
+
+for (const char of ['a', 'é', '€', '😀']) {
+    console.log(char, encode(char))
+}

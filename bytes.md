@@ -68,6 +68,22 @@ for (const text of ['a', 'è', 'é', '中', '😊']) {
 
 UTF-8 can represent all Unicode scalar values using just 256 possible byte values.
 
+## How UTF-8 Recognizes Multibyte Characters
+
+UTF-8 uses fixed rules that give each Unicode scalar value a standard sequence of bytes. `TextEncoder` uses those rules to write the bytes. `TextDecoder` uses the same rules to read the bytes and recover the text.
+
+At the start of a code point, the leading bits of the first byte tell the decoder how many bytes to read. Each additional byte must start with `10`. These are called continuation bytes because they carry more bits of the same code point. In the table, each `x` is a bit that carries part of the code point's value.
+
+| Binary pattern | Meaning                         |
+| -------------- | ------------------------------- |
+| 0xxxxxxx       | One-byte character              |
+| 110xxxxx       | Start of a two-byte character   |
+| 1110xxxx       | Start of a three-byte character |
+| 11110xxx       | Start of a four-byte character  |
+| 10xxxxxx       | Continuation byte               |
+
+The character `é` uses decimal bytes `195` and `169`, written in binary as `11000011` and `10101001`. The first byte starts with `110`, so the decoder expects one more byte. The second starts with `10`, marking it as the continuation. The decoder removes those prefixes and joins the remaining bits, `00011` and `101001`, to recover the code point for `é`.
+
 ## Our first example
 
 Source: [examples/bytes.js](examples/bytes.js)
@@ -91,6 +107,10 @@ console.log('Text:', text)
 console.log('Chars:', [...text])
 console.log('Bytes:', bytes)
 console.log('Decoded:', decode(bytes))
+
+for (const char of ['a', 'é', '€', '😀']) {
+    console.log(char, encode(char))
+}
 ```
 
 Run from the repository root:
@@ -115,9 +135,15 @@ Bytes: [
   104, 195, 169,  63
 ]
 Decoded: Ciao, perché?
+a [ 97 ]
+é [ 195, 169 ]
+€ [ 226, 130, 172 ]
+😀 [ 240, 159, 152, 128 ]
 ```
 
 The `Chars:` line spreads the text into 13 Unicode code points, including the comma, space, and question mark. Twelve code points use one UTF-8 byte each. The single code point `é` uses two bytes, `195` and `169`, for a total of 14 bytes.
+
+The final four lines show one-, two-, three-, and four-byte UTF-8 sequences.
 
 No Deno permissions are required.
 
@@ -128,6 +154,10 @@ A byte-based tokenizer can begin with a vocabulary of 256 individual bytes. It c
 For example, the six bytes representing `banana` might eventually be represented by two learned tokens, corresponding to `ban` and `ana`. The exact result depends on the training data and learned merge rules.
 
 Bytes and tokens are not the same thing. A token may represent a single byte or a sequence of bytes, and its integer ID identifies it in the tokenizer's vocabulary.
+
+## UTF-8 and BPE
+
+UTF-8 uses fixed encoding rules so systems can exchange and restore text as bytes. BPE learns merge rules from training text so a model can work with tokens that represent recurring pieces. Both use integers. UTF-8 integers are byte values from 0 to 255, while BPE token IDs identify entries in a tokenizer's vocabulary.
 
 ## Next chapter
 
