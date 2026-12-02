@@ -13,5 +13,6 @@ const text = 'Ciao, perché?'
 const bytes = encode(text)
 
 console.log('Text:', text)
+console.log('Chars:', [...text])
 console.log('Bytes:', bytes)
 console.log('Decoded:', decode(bytes))

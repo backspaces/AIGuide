@@ -10,9 +10,10 @@ Our goal is to understand how language models work by building small, readable e
 2. [Tokenization](tokens.md) — learning merges with byte pair encoding (BPE).
 3. [Vocabulary and Token IDs](vocabulary.md) — assigning integers to tokens.
 
+4. [Encoding and Decoding](encoding.md) — applying BPE merge rules.
+
 ## Planned chapters
 
-4. Encoding and Decoding — applying BPE merge rules.
 5. Vectors and matrices
 6. Embeddings
 7. A single neuron

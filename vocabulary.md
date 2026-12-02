@@ -144,4 +144,4 @@ No Deno permissions are required.
 
 ## Next chapter
 
-In **Chapter 4: Encoding and Decoding**, we will apply the learned BPE rules to choose tokens for new text, use the vocabulary to turn those tokens into IDs, and use the same vocabulary to restore text from IDs.
+In [Chapter 4: Encoding and Decoding](encoding.md), we will apply the learned BPE rules to choose tokens for new text, use the vocabulary to turn those tokens into IDs, and use the same vocabulary to restore text from IDs.

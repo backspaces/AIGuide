@@ -124,7 +124,7 @@ Created and linked [Chapter 3](vocabulary.md). It explains all sections of the e
 
 ### Original prompt
 
-`````text
+````text
 We are continuing Chapter 4 of AIGuide: Encoding and Decoding.
 
 
@@ -211,3 +211,81 @@ As always, use plain JavaScript, no external dependencies, and favor simplicity 
 ### Results
 
 Extracted the five BPE functions into [examples/bpe.js](examples/bpe.js) and used them in [examples/encoding.js](examples/encoding.js). Deno confirmed the learned rules `["a,n", "b,an"]`, the vocabulary `["b", "a", "n", "an", "ban"]`, and the round trip from `banana` to `[4, 3, 1]` and back.
+
+## Chapter 4: Completing the Encoding and Decoding Documentation
+
+**Date** December 2, 2026
+
+**Purpose** Document the completed tokenizer example, bring Chapter 1 in sync with the bytes example, and publish the updated chapters and local JavaScript changes.
+
+### Original prompt
+
+```text
+We have completed Chapter 4 of AIGuide: Encoding and Decoding.
+
+
+
+Read the existing Markdown chapters and the current JavaScript examples, including my recent local changes.
+
+### Create encoding.md
+
+Follow the educational style of our previous chapters.
+
+
+
+Explain:
+
+- The distinction between training text and input text.
+- How train() discovers merge rules.
+- Our new reusable bpe.js module and its five exported functions.
+- How we derive the vocabulary from the training text and learned rules.
+- How we create the tokenToId Map.
+- How encode() applies the learned rules and returns integer IDs.
+- How decode() restores the original text.
+- The principle of training once and encoding many times.
+
+Include the complete current encoding.js source, clickable links to encoding.js and bpe.js, and verified Deno console output.
+
+
+
+Explain our current simplifications and limitations, including unknown characters, comma-separated pair keys, and the distinction between our character-based implementation and byte-level BPE.
+
+### Update bytes.md
+
+Incorporate my recent changes to bytes.js, which now displays characters as well as bytes.
+
+
+
+Explain why "Ciao, perché?" contains 13 characters but requires 14 UTF-8 bytes.
+
+
+
+Verify the console output using Deno.
+
+### Update navigation
+
+- Add Chapter 4 to README.md.
+- Make the Next Chapter link in vocabulary.md point to encoding.md.
+- Introduce Chapter 5: Vectors and Matrices at the end of encoding.md.
+- Preserve our existing chapter content.
+
+### Record and publish
+
+Append this complete prompt and a results summary to prompts.md.
+
+
+
+Include my recent local JavaScript changes in the commit.
+
+
+
+Commit and push everything to GitHub.
+
+
+
+Do not change the JavaScript algorithms or begin implementing Chapter 5.
+```
+
+### Results
+
+Added [Chapter 4](encoding.md) with the complete encoding example, its limitations, and a preview of Vectors and Matrices. Updated [Chapter 1](bytes.md) to explain the 13 code points and 14 UTF-8 bytes in `Ciao, perché?` and linked Chapter 4 from the README and Chapter 3. Both source listings and console output blocks match the Deno examples, including the existing local JavaScript changes.

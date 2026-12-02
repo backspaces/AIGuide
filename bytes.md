@@ -88,6 +88,7 @@ const text = 'Ciao, perché?'
 const bytes = encode(text)
 
 console.log('Text:', text)
+console.log('Chars:', [...text])
 console.log('Bytes:', bytes)
 console.log('Decoded:', decode(bytes))
 ```
@@ -102,6 +103,12 @@ Output:
 
 ```text
 Text: Ciao, perché?
+Chars: [
+  "C", "i", "a", "o",
+  ",", " ", "p", "e",
+  "r", "c", "h", "é",
+  "?"
+]
 Bytes: [
    67, 105,  97, 111, 44,
    32, 112, 101, 114, 99,
@@ -110,7 +117,7 @@ Bytes: [
 Decoded: Ciao, perché?
 ```
 
-The text contains 13 Unicode code points but requires 14 bytes because `é` requires two bytes.
+The `Chars:` line spreads the text into 13 Unicode code points, including the comma, space, and question mark. Twelve code points use one UTF-8 byte each. The single code point `é` uses two bytes, `195` and `169`, for a total of 14 bytes.
 
 No Deno permissions are required.
 

@@ -1,10 +1,10 @@
 import { train, merge } from './bpe.js'
 
-const text = 'banana'
-const { rules } = train([...text], 2, 1)
+const trainingText = 'banana'
+const { rules } = train([...trainingText], 2, 1)
 console.log('learned rules', rules)
 
-let tokens = [...text]
+let tokens = [...trainingText]
 console.log('original', tokens)
 
 for (const rule of rules) {
@@ -12,7 +12,7 @@ for (const rule of rules) {
     console.log(rule, tokens)
 }
 
-const vocabulary = [...new Set(text)]
+const vocabulary = [...new Set(trainingText)]
 
 for (const rule of rules) {
     const [a, b] = rule.split(',')
@@ -20,6 +20,7 @@ for (const rule of rules) {
 }
 
 console.log('vocabulary', vocabulary)
+
 const tokenToId = new Map(vocabulary.map((token, id) => [token, id]))
 console.log('tokenToId', tokenToId)
 
@@ -37,6 +38,7 @@ function decode(ids) {
     return ids.map(id => vocabulary[id]).join('')
 }
 
-const ids = encode('banana')
-console.log('encoded', ids)
-console.log('decoded', decode(ids))
+for (const text of ['banana', 'ban', 'anan', 'nana']) {
+    const ids = encode(text)
+    console.log(text, ids, decode(ids))
+}
