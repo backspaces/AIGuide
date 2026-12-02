@@ -124,4 +124,4 @@ Bytes and tokens are not the same thing. A token may represent a single byte or 
 
 ## Next chapter
 
-We will implement a simple byte pair encoding (BPE) algorithm that discovers frequently occurring adjacent pairs and merges them into new tokens.
+In [Tokenization](tokens.md), we will implement a simple byte pair encoding (BPE) algorithm that discovers frequently occurring adjacent pairs and merges them into new tokens.

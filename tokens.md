@@ -285,4 +285,4 @@ The five functions implement the core BPE training loop. They find adjacent pair
 
 ## Next chapter
 
-In **Vocabulary and Token IDs**, we will see how a vocabulary gives each token an integer ID and lets a model work with sequences of numbers.
+In [Vocabulary and Token IDs](vocabulary.md), we will see how a vocabulary gives each token an integer ID and lets a model work with sequences of numbers.

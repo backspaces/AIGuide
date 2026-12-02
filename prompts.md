@@ -4,6 +4,10 @@
 
 Append future entries in chronological order and keep existing entries intact.
 
+### Chapter navigation
+
+In each chapter’s “Next chapter” section, link the next chapter’s title using a relative Markdown link if the chapter exists. Use plain text for planned chapters. When adding a chapter, update the previous chapter’s reference to link to the new file.
+
 ## Chapter 2: Completing the Tokenization Documentation
 
 **Date** December 1, 2026
