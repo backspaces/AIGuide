@@ -109,7 +109,9 @@ console.log('Bytes:', bytes)
 console.log('Decoded:', decode(bytes))
 
 for (const char of ['a', 'é', '€', '😀']) {
-    console.log(char, encode(char))
+    const bytes = encode(char)
+    const bits = bytes.map(byte => byte.toString(2).padStart(8, '0'))
+    console.log(char, bytes, bits)
 }
 ```
 
@@ -135,10 +137,10 @@ Bytes: [
   104, 195, 169,  63
 ]
 Decoded: Ciao, perché?
-a [ 97 ]
-é [ 195, 169 ]
-€ [ 226, 130, 172 ]
-😀 [ 240, 159, 152, 128 ]
+a [ 97 ] [ "01100001" ]
+é [ 195, 169 ] [ "11000011", "10101001" ]
+€ [ 226, 130, 172 ] [ "11100010", "10000010", "10101100" ]
+😀 [ 240, 159, 152, 128 ] [ "11110000", "10011111", "10011000", "10000000" ]
 ```
 
 The `Chars:` line spreads the text into 13 Unicode code points, including the comma, space, and question mark. Twelve code points use one UTF-8 byte each. The single code point `é` uses two bytes, `195` and `169`, for a total of 14 bytes.
@@ -158,6 +160,34 @@ Bytes and tokens are not the same thing. A token may represent a single byte or 
 ## UTF-8 and BPE
 
 UTF-8 uses fixed encoding rules so systems can exchange and restore text as bytes. BPE learns merge rules from training text so a model can work with tokens that represent recurring pieces. Both use integers. UTF-8 integers are byte values from 0 to 255, while BPE token IDs identify entries in a tokenizer's vocabulary.
+
+## Seeing the UTF-8 bit patterns
+
+The loop at the end of the example prints each byte in decimal and binary.
+
+```js
+for (const char of ['a', 'é', '€', '😀']) {
+    const bytes = encode(char)
+    const bits = bytes.map(byte => byte.toString(2).padStart(8, '0'))
+    console.log(char, bytes, bits)
+}
+```
+
+```text
+a [ 97 ] [ "01100001" ]
+é [ 195, 169 ] [ "11000011", "10101001" ]
+€ [ 226, 130, 172 ] [ "11100010", "10000010", "10101100" ]
+😀 [ 240, 159, 152, 128 ] [ "11110000", "10011111", "10011000", "10000000" ]
+```
+
+`byte.toString(2)` converts the number to a base-2 string. `padStart(8, '0')` adds leading zeros until the string is eight digits long, so you can see all eight bits of each byte. For example, decimal `97` becomes `1100001` and then `01100001`.
+
+- `a` starts with `0`, matching `0xxxxxxx` for one byte.
+- `é` starts with `110`, matching `110xxxxx` for two bytes. Its second byte starts with `10`.
+- `€` starts with `1110`, matching `1110xxxx` for three bytes. Both following bytes start with `10`.
+- `😀` starts with `11110`, matching `11110xxx` for four bytes. All three following bytes start with `10`.
+
+Each following byte in a multibyte sequence matches the continuation pattern `10xxxxxx`.
 
 ## Next chapter
 

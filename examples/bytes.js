@@ -18,5 +18,7 @@ console.log('Bytes:', bytes)
 console.log('Decoded:', decode(bytes))
 
 for (const char of ['a', 'é', '€', '😀']) {
-    console.log(char, encode(char))
+    const bytes = encode(char)
+    const bits = bytes.map(byte => byte.toString(2).padStart(8, '0'))
+    console.log(char, bytes, bits)
 }

@@ -368,3 +368,44 @@ Keep the explanation simple and consistent with our existing educational style.
 ### Results
 
 Updated [Chapter 1](bytes.md) with the leading-byte and continuation-byte patterns, a walkthrough of decoding `é`, and a comparison of UTF-8 and BPE. The example now prints UTF-8 sequences of one through four bytes. The chapter's full source listing and output match the script and its Deno output.
+
+## Chapter 1: Displaying UTF-8 Bytes in Binary
+
+**Date** December 2, 2026
+
+**Purpose** Show the decimal and binary forms of the same UTF-8 bytes and connect the examples to the byte-pattern table.
+
+### Original prompt
+
+````text
+Update the multibyte character demonstration in examples/bytes.js to display both decimal and binary representations:
+```javascript
+for (const char of ['a', 'é', '€', '😀']) {
+    const bytes = encode(char)
+    const bits = bytes.map(byte => byte.toString(2).padStart(8, '0'))
+    console.log(char, bytes, bits)
+}
+```
+
+Update bytes.md with the new code and verified Deno output near the end of the chapter, before the Next Chapter link.
+
+
+
+Explain toString(2) and padStart(8, '0') briefly.
+
+
+
+Point out how the leading bits in each example correspond to our UTF-8 binary pattern table.
+
+
+
+Preserve existing content and navigation.
+
+
+
+Append this prompt and its results to prompts.md, then commit and push to GitHub.
+````
+
+### Results
+
+Updated [the bytes example](examples/bytes.js) to print decimal bytes alongside eight-digit binary strings. [Chapter 1](bytes.md) shows the verified output, explains both JavaScript methods, and connects each leading byte and its continuation bytes to the UTF-8 pattern table.
