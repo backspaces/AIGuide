@@ -11,10 +11,10 @@ Our goal is to understand how language models work by building small, readable e
 3. [Vocabulary and Token IDs](vocabulary.md) — assigning integers to tokens.
 4. [Encoding and Decoding](encoding.md) — applying BPE merge rules.
 5. [Vectors and Matrices](vectors.md) — working with lists and grids of numbers.
+6. [Embeddings](embeddings.md) — looking up and comparing token vectors.
 
 ## Planned chapters
 
-6. Embeddings
 7. A single neuron
 8. Neural networks
 9. Loss functions

@@ -551,3 +551,95 @@ Use plain JavaScript, Deno, and no dependencies.
 ### Results
 
 Created and linked [Chapter 5](vectors.md). It explains all six functions, traces the nested calls to `map()`, and documents the dimension assumptions. The [example](examples/vectors.js) uses the expanded implementations and preserves the existing demonstrations. Deno verified the full output, including the matrix-vector result `[14, 32]` and the matrix product `[[22, 28], [49, 64]]`.
+
+## Chapter 6: Embeddings
+
+**Date** December 3, 2026
+
+**Purpose** Explain how token IDs retrieve vectors and how dot products and cosine similarity compare those vectors.
+
+### Original prompt
+
+```text
+Complete Chapter 6: Embeddings in AIGuide.
+
+### 1. Review examples/embeddings.js
+
+We have developed and successfully tested six functions:
+
+- embed(ids, matrix)
+- randomVector(dimensions)
+- randomMatrix(rows, columns)
+- dot(a, b)
+- magnitude(v)
+- cosineSimilarity(a, b)
+
+Preserve our existing implementations and demonstrations. Do not refactor them.
+
+
+
+Run the complete example with Deno and verify the results.
+
+### 2. Create embeddings.md
+
+Follow the educational style of our previous chapters.
+
+
+
+Explain:
+
+- Why token IDs alone are insufficient for neural networks.
+- How an embedding matrix associates each token ID with a vector.
+- Vocabulary size versus embedding dimensions.
+- How embed() uses map() to retrieve matrix rows.
+- How banana becomes [4, 3, 1] and then a matrix of embedding vectors.
+- How Array.from() works, including its length property and callback.
+- How Math.random() \* 2 - 1 generates values in the range [-1, 1).
+- How randomMatrix() reuses randomVector().
+- Why repeated tokens retrieve identical vectors from the same embedding matrix, using anan as our example.
+- How dot products compare vectors.
+- How magnitude() reuses dot() and relates to the Pythagorean theorem.
+- How cosineSimilarity() reuses dot() and magnitude().
+- Why cosine similarity is independent of vector length.
+
+Explain our final experiment with x = [3, 4], y = [6, 8], and z = [-4, 3].
+
+
+
+Include the complete source listing and actual Deno output. Explain that the randomly generated numbers will differ between runs and that floating-point arithmetic can introduce small rounding differences.
+
+
+
+Explain that our fixed embeddings are invented for demonstration, and our random embeddings have not been trained. Real language models learn embedding values during training.
+
+
+
+Document our simplifications, including valid token IDs, compatible vector dimensions, nonzero magnitudes for cosine similarity, and simple random initialization.
+
+### 3. Update Chapter 5
+
+I have manually removed the commented-out matrix experiment from both examples/vectors.js and vectors.md.
+
+
+
+Preserve these changes and verify that the source listing still matches the script.
+
+### 4. Update navigation
+
+- Add Chapter 6: Embeddings to README.md with a clickable link.
+- Update vectors.md with a clickable Next Chapter link to embeddings.md.
+- Include a Back to README link in embeddings.md.
+- Preview Chapter 7: A Single Neuron, without creating it yet.
+
+### 5. Finish
+
+- Append this complete prompt and a results summary to prompts.md.
+- Preserve all previous educational content.
+- Commit and push to GitHub.
+
+Continue using plain JavaScript, Deno, and no dependencies. Favor readability over minimum line count.
+```
+
+### Results
+
+Added [Chapter 6](embeddings.md) with the unchanged example source and actual Deno output. The chapter explains embedding lookups, random initialization, and vector comparisons. Deno confirmed that both instances of `an` retrieve the same row and that the final cosine similarities are 1 and 0. Updated navigation and verified that the Chapter 5 listing and output still match the vectors example after the manual cleanup.

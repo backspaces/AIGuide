@@ -75,14 +75,3 @@ function matMul(m, n) {
 }
 
 console.log('matMul', matMul(m, n))
-
-//
-// const mm = [
-//     [1, 2, 3],
-//     [4, 5, 6],
-//     [7, 8, 9],
-//     [10, 11, 12],
-// ]
-// const nn = transpose(mm)
-// console.log('mm', mm)
-// console.log('transpose', nn)

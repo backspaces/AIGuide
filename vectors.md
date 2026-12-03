@@ -153,17 +153,6 @@ function matMul(m, n) {
 }
 
 console.log('matMul', matMul(m, n))
-
-//
-// const mm = [
-//     [1, 2, 3],
-//     [4, 5, 6],
-//     [7, 8, 9],
-//     [10, 11, 12],
-// ]
-// const nn = transpose(mm)
-// console.log('mm', mm)
-// console.log('transpose', nn)
 ```
 
 Run the example from the repository root with Deno.
@@ -200,4 +189,4 @@ A dot product computes a weighted sum. A neuron can multiply each input by a wei
 
 ## Next chapter
 
-In **Chapter 6: Embeddings**, we will use token IDs to look up vectors in a learned matrix and see how those vectors become inputs to a language model.
+In [Chapter 6: Embeddings](embeddings.md), we will use token IDs to look up vectors in a learned matrix and see how those vectors become inputs to a language model.
