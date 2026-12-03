@@ -435,3 +435,119 @@ Do not change the implementation or educational content unless you find an incon
 ### Results
 
 The [bytes example](examples/bytes.js) joins the eight-digit binary strings for display without quotation marks and preserves their leading zeros. Both updated code listings in [Chapter 1](bytes.md) match the script, and both output blocks match a fresh Deno run. The manual edits needed no corrections.
+
+## Chapter 5: Vectors and Matrices
+
+**Date** December 3, 2026
+
+**Purpose** Document the vector and matrix operations and make the nested loops in transposition and multiplication easy to follow.
+
+### Original prompt
+
+````text
+Complete Chapter 5: Vectors and Matrices in AIGuide.
+
+### 1. Update examples/vectors.js
+
+Replace transpose() with our more readable implementation:
+```javascript
+function transpose(m) {
+    const firstRow = m[0]
+
+    return firstRow.map((_, i) => {
+        const column = m.map(row => row[i])
+        return column
+    })
+}
+```
+
+Use this implementation of matMul():
+```javascript
+function matMul(m, n) {
+    const columns = transpose(n)
+
+    return m.map(row => {
+        return columns.map(col => dot(row, col))
+    })
+}
+```
+
+Preserve the existing functions and demonstrations.
+
+
+
+Run the complete example with Deno and verify the results.
+
+### 2. Create vectors.md
+
+Follow the educational style of our first four chapters.
+
+
+
+Cover:
+
+- Scalars, vectors and matrices
+- Vector addition: add()
+- Scalar multiplication: scale()
+- Dot product: dot()
+- Matrix dimensions and indexing
+- Matrix-vector multiplication: matVec()
+- Matrix transposition: transpose()
+- Matrix-matrix multiplication: matMul()
+
+For each function, explain the mathematics, JavaScript implementation, and example output.
+
+
+
+Give particular attention to transpose():
+
+- Explain how m[0] determines the number of columns.
+- Explain the unused callback parameter \_.
+- Explain the outer and inner map() calls separately.
+- Demonstrate extracting individual columns.
+- Explain how map() can return an array for each element.
+
+Also include the equivalent compact implementation:
+```javascript
+function transpose(m) {
+    return m[0].map((_, i) => m.map(row => row[i]))
+}
+```
+
+Explain the nested map() calls in matMul() similarly.
+
+
+
+Explain why dot products and matrix multiplication are fundamental to neural networks.
+
+
+
+Include the complete source listing and verified Deno output.
+
+
+
+Document our assumption that matrices are nonempty, rectangular, and have compatible dimensions. Do not add error checking.
+
+### 3. Update navigation
+
+- Add the clickable vectors.md link to README.md.
+- Update encoding.md with a clickable Next Chapter link to vectors.md.
+- Include a Back to README link in vectors.md.
+- Preview Chapter 6: Embeddings, without creating it yet.
+
+### 4. Finish
+
+- Append this complete prompt and a results summary to prompts.md.
+- Preserve all previous educational content.
+- Commit and push to GitHub.
+
+Our guiding principle is readability rather than minimum line count. We want to understand every line of JavaScript and the mathematics it implements.
+
+
+
+Use plain JavaScript, Deno, and no dependencies.
+````
+
+### Results
+
+Created and linked [Chapter 5](vectors.md). It explains all six functions, traces the nested calls to `map()`, and documents the dimension assumptions. The [example](examples/vectors.js) uses the expanded implementations and preserves the existing demonstrations. Deno verified the full output, including the matrix-vector result `[14, 32]` and the matrix product `[[22, 28], [49, 64]]`.

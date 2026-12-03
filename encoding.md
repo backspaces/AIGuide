@@ -119,4 +119,4 @@ No Deno permissions are required.
 
 ## Next chapter
 
-In **Chapter 5: Vectors and Matrices**, we will learn how to work with lists and grids of numbers before using them to represent tokens inside a model.
+In [Chapter 5: Vectors and Matrices](vectors.md), we will learn how to work with lists and grids of numbers before using them to represent tokens inside a model.
