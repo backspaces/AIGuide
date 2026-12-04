@@ -643,3 +643,101 @@ Continue using plain JavaScript, Deno, and no dependencies. Favor readability ov
 ### Results
 
 Added [Chapter 6](embeddings.md) with the unchanged example source and actual Deno output. The chapter explains embedding lookups, random initialization, and vector comparisons. Deno confirmed that both instances of `an` retrieve the same row and that the final cosine similarities are 1 and 0. Updated navigation and verified that the Chapter 5 listing and output still match the vectors example after the manual cleanup.
+
+## Reusable Vector and Matrix Mathematics
+
+**Date** December 4, 2026
+
+**Purpose** Share the existing mathematics functions while keeping the teaching examples self-contained.
+
+### Original prompt
+
+`````text
+Create a reusable mathematical module, examples/math.js, for AIGuide.
+
+### 1. Create examples/math.js
+
+Copy the following functions from examples/vectors.js:
+
+- add()
+- scale()
+- dot()
+- matVec()
+- transpose()
+- matMul()
+
+Copy the following functions from examples/embeddings.js:
+
+- randomVector()
+- randomMatrix()
+- magnitude()
+- cosineSimilarity()
+
+Export all ten functions.
+
+
+
+Preserve our existing implementations exactly, including the expanded, readable versions of transpose() and matMul().
+
+
+
+Include only functions in math.js. Do not include demonstrations, console.log statements, or global example data.
+
+
+
+Do not include embed(), since it is specific to embeddings rather than general mathematics.
+
+### 2. Preserve earlier chapters
+
+Keep vectors.js and embeddings.js self-contained and unchanged. Their duplication of these functions is intentional for educational purposes.
+
+
+
+Keep bpe.js unchanged.
+
+### 3. Update examples/neuron.js
+
+If neuron.js already exists, replace its local dot() function with:
+```javascript
+import { dot } from './math.js'
+```
+
+Preserve everything else. If neuron.js does not yet exist, do not create it.
+
+### 4. Verify
+
+Run vectors.js, embeddings.js, and neuron.js (if present) with Deno.
+
+
+
+Verify that all ten exported functions work correctly.
+
+### 5. Update documentation
+
+Add a Reusable Modules section to README.md with clickable links to:
+
+- examples/bpe.js — tokenization functions.
+- examples/math.js — vector and matrix mathematics.
+
+Include a brief description of each module's exported functions.
+
+
+
+Do not create Chapter 7 documentation yet.
+
+### 6. Finish
+
+Append this complete prompt and a results summary to prompts.md.
+
+
+
+Commit and push to GitHub.
+
+
+
+Continue using plain JavaScript, Deno, and no dependencies. Favor readability over minimum line count.
+````
+
+### Results
+
+Added [examples/math.js](examples/math.js) with ten exports copied from the two teaching examples and linked both reusable modules from the README. All ten exports passed direct checks in Deno, and the vectors, embeddings, and neuron scripts ran successfully. The local neuron draft only defines and prints inputs, weights, and bias, so it had no dot product to replace and stayed outside the commit.

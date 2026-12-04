@@ -38,6 +38,11 @@ deno run examples/bytes.js
 
 - [bytes.js](examples/bytes.js) — encode and decode UTF-8 text.
 
+## Reusable Modules
+
+- [examples/bpe.js](examples/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
+- [examples/math.js](examples/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
+
 ## Development prompts
 
 [Prompt history](prompts.md) records the prompts used to develop this guide.
