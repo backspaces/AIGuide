@@ -218,4 +218,4 @@ The example assumes every token ID is a valid row index and that compared vector
 
 ## Next chapter
 
-In **Chapter 7: A Single Neuron**, we will use a dot product to combine inputs with weights, then add a bias and apply an activation function.
+In [Chapter 7: A Single Neuron](neuron.md), we will use a dot product to combine inputs with weights, then add a bias and apply an activation function.

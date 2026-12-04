@@ -741,3 +741,139 @@ Continue using plain JavaScript, Deno, and no dependencies. Favor readability ov
 ### Results
 
 Added [examples/math.js](examples/math.js) with ten exports copied from the two teaching examples and linked both reusable modules from the README. All ten exports passed direct checks in Deno, and the vectors, embeddings, and neuron scripts ran successfully. The local neuron draft only defines and prints inputs, weights, and bias, so it had no dot product to replace and stayed outside the commit.
+
+## Chapter 7: A Single Neuron
+
+**Date** December 4, 2026
+
+**Purpose** Explain the calculations and design choices in the neuron example, from the weighted sum through interchangeable activation functions.
+
+### Original prompt
+
+````text
+Complete Chapter 7 of AIGuide: A Single Neuron.
+
+## 1. Create neuron.md
+
+Use the current examples/neuron.js as the authoritative source for the code. Follow the style and organization of our previous chapters.
+
+
+
+Include the following topics in the order we developed them:
+
+### The artificial neuron
+
+- Inputs, weights, and bias.
+- The loose analogy with biological neurons.
+- A simple diagram showing inputs, weighted sum, bias, activation, and output.
+
+### Weighted sum
+
+- Importing dot() from our reusable math.js module.
+- Explain the calculation using our actual inputs and weights.
+- Explain positive and negative weights.
+
+### Bias
+
+- Explain how bias shifts the neuron's response.
+- Introduce z as the value before activation.
+
+### Activation functions
+
+- Explain what activation means.
+- Explain why nonlinear activation functions are necessary.
+- Explain why multiple layers without nonlinear activation are equivalent to a single affine transformation.
+
+### ReLU
+
+- Explain Math.max(0, x).
+- Include examples with negative, zero, and positive inputs.
+
+### Our first neuron() function
+
+- Combine the weighted sum, bias, and activation.
+- Explain our three tests with different inputs but identical weights and bias.
+- Include a table showing inputs, weighted sum, z, and output.
+
+### Sigmoid and Tanh
+
+- Explain both functions and their output ranges.
+- Explain Math.exp() and Math.tanh().
+- Include a comparison table for ReLU, Sigmoid, and Tanh using inputs -2, -1, 0, 1, and 2.
+
+### Passing functions as arguments
+
+Explain our final neuron implementation:
+```javascript
+function neuron(inputs, weights, bias, activation = relu) {
+    const z = dot(inputs, weights) + bias
+    return activation(z)
+}
+```
+
+Explain:
+
+- JavaScript functions as arguments.
+- Default parameter values.
+- Passing sigmoid rather than sigmoid().
+- How this makes neuron() independent of the particular activation function.
+
+### Learning
+
+Explain that our weights and bias are currently manually chosen. In a trained neural network, these parameters are adjusted during training. The activation function is generally chosen when designing the network.
+
+### Complete example
+
+Include the complete current source of examples/neuron.js and its actual Deno output.
+
+
+
+Explain any minor floating-point differences.
+
+
+
+Include a clickable link to examples/neuron.js and examples/math.js.
+
+## 2. Update navigation
+
+- Add Chapter 7 to README.md.
+- Add a Next Chapter link to neuron.md in embeddings.md.
+- Include a Previous Chapter link in neuron.md.
+- Preview Chapter 8: Neural Networks, but do not create or link to a nonexistent file.
+
+## 3. Verify
+
+Run:
+```
+deno run examples/neuron.js
+```
+
+Verify that the documentation agrees with the actual source and output.
+
+
+
+Do not modify neuron.js or math.js unnecessarily. Report any discrepancies.
+
+## 4. Finish
+
+Append this complete prompt and a results summary to prompts.md.
+
+
+
+Commit and push to GitHub.
+
+
+
+Maintain our established principles:
+
+- Plain JavaScript.
+- Deno.
+- No dependencies.
+- Readability over brevity.
+- Understand every line.
+- Preserve existing educational content.
+````
+
+### Results
+
+Added and linked [Chapter 7](neuron.md), including a neuron diagram, the worked examples, and a comparison of ReLU, sigmoid, and tanh. The full source and output match the existing example and a fresh Deno run. The chapter explains the rounding visible in the output and previews Neural Networks.

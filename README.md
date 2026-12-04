@@ -12,10 +12,10 @@ Our goal is to understand how language models work by building small, readable e
 4. [Encoding and Decoding](encoding.md) — applying BPE merge rules.
 5. [Vectors and Matrices](vectors.md) — working with lists and grids of numbers.
 6. [Embeddings](embeddings.md) — looking up and comparing token vectors.
+7. [A Single Neuron](neuron.md) — combining inputs, weights, bias, and activation.
 
 ## Planned chapters
 
-7. A single neuron
 8. Neural networks
 9. Loss functions
 10. Gradient descent
