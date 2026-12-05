@@ -42,6 +42,7 @@ deno run examples/bytes.js
 
 - [examples/bpe.js](examples/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
 - [examples/math.js](examples/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
+- [examples/nn.js](examples/nn.js) — exports the ReLU, sigmoid, and tanh activation functions and a neuron that applies a chosen activation to a weighted sum plus bias.
 
 ## Development prompts
 

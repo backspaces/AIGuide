@@ -899,3 +899,73 @@ Append this prompt and results summary to prompts.md, then commit and push to Gi
 ### Results
 
 Added the requested bold sentence at the start of the activation functions section in [Chapter 7](neuron.md) and preserved the rest of the chapter.
+
+## Preparing Chapter 8: Reusable Neuron and Activations
+
+**Date** December 4, 2026
+
+**Purpose** Make the neuron and activation functions reusable for later examples.
+
+### Original prompt
+
+````text
+Prepare for Chapter 8 of AIGuide by creating a reusable neural network module.
+
+
+
+Create examples/nn.js containing:
+```javascript
+import { dot } from './math.js'
+
+export function relu(x) {
+    return Math.max(0, x)
+}
+
+export function sigmoid(x) {
+    return 1 / (1 + Math.exp(-x))
+}
+
+export function tanh(x) {
+    return Math.tanh(x)
+}
+
+export function neuron(inputs, weights, bias, activation = relu) {
+    const z = dot(inputs, weights) + bias
+    return activation(z)
+}
+```
+
+Verify that these implementations match our existing examples/neuron.js.
+
+
+
+Keep neuron.js unchanged for educational purposes.
+
+
+
+Do not add demonstration code or console.log statements to nn.js.
+
+
+
+Update the Reusable Modules section in README.md with a clickable link to examples/nn.js and a brief description of its four exported functions.
+
+
+
+Verify all four exports with Deno.
+
+
+
+Do not create Chapter 8 documentation or additional neural network functions yet. We will develop those incrementally.
+
+
+
+Append this complete prompt and a results summary to prompts.md.
+
+
+
+Commit and push to GitHub.
+````
+
+### Results
+
+Added [examples/nn.js](examples/nn.js) and linked it from the README. Its four implementations match the original neuron example. Deno verified all four exports, including default ReLU and explicit sigmoid and tanh activations for the neuron. The module runs silently, and the teaching example is unchanged.
