@@ -877,3 +877,25 @@ Maintain our established principles:
 ### Results
 
 Added and linked [Chapter 7](neuron.md), including a neuron diagram, the worked examples, and a comparison of ReLU, sigmoid, and tanh. The full source and output match the existing example and a fresh Deno run. The chapter explains the rounding visible in the output and previews Neural Networks.
+
+## Chapter 7: Defining Activation
+
+**Date** December 4, 2026
+
+**Purpose** Open the activation functions section with a short definition of activation.
+
+### Original prompt
+
+```text
+In neuron.md, add the following bold sentence at the beginning of the "Activation functions" section:
+
+**Activation is the process of deciding how a neuron responds to its combined inputs.**
+
+Retain the existing explanation and all subsequent content.
+
+Append this prompt and results summary to prompts.md, then commit and push to GitHub.
+```
+
+### Results
+
+Added the requested bold sentence at the start of the activation functions section in [Chapter 7](neuron.md) and preserved the rest of the chapter.

@@ -29,6 +29,8 @@ The bias shifts the weighted sum by the same amount for every input. We call the
 
 ## Activation functions
 
+**Activation is the process of deciding how a neuron responds to its combined inputs.**
+
 An activation function takes `z` and returns the neuron's output. A nonlinear activation lets a network combine layers to represent relationships that a single affine transformation cannot describe.
 
 An **affine transformation** multiplies by weights and adds a bias. With no nonlinear activation between layers, the outputs of one affine transformation feed into another. For example, `w₂(w₁x + b₁) + b₂` expands to `(w₂w₁)x + (w₂b₁ + b₂)`. This is still a weight times the input plus a bias. The same reasoning holds with weight matrices, so adding more affine layers alone still gives one affine transformation.
