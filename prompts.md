@@ -969,3 +969,68 @@ Commit and push to GitHub.
 ### Results
 
 Added [examples/nn.js](examples/nn.js) and linked it from the README. Its four implementations match the original neuron example. Deno verified all four exports, including default ReLU and explicit sigmoid and tanh activations for the neuron. The module runs silently, and the teaching example is unchanged.
+
+## Chapter 7: Integrating Educational SVG Diagrams
+
+**Date** December 5, 2026
+
+**Purpose** Add the supplied diagrams to Chapter 7 and keep the Chapter 8 diagrams available for its future chapter.
+
+### Original prompt
+
+```text
+I've added an images/ folder to AIGuide containing five SVG diagrams.
+
+
+
+Please integrate these into our documentation.
+
+
+
+In neuron.md (Chapter 7):
+
+- Insert images/neuron.svg near the explanation of a single neuron.
+- Insert images/activation-functions.svg near the discussion of ReLU, sigmoid and tanh.
+- Insert images/linear-nonlinear.svg near the explanation of why nonlinear activation functions are important.
+
+Use standard relative Markdown image syntax, with descriptive alt text.
+
+
+
+The remaining two images are for Chapter 8:
+
+- images/dense-layer.svg
+- images/neural-network.svg
+
+If network.md does not yet exist, leave these two images for when we complete Chapter 8.
+
+
+
+Update README.md to explain that images/ contains reusable educational SVG diagrams.
+
+
+
+Preserve all existing educational content, code examples and navigation links. Do not modify the JavaScript files.
+
+
+
+Verify that all new image references point to existing files.
+
+
+
+As usual, record this complete prompt and a summary of the results in prompts.md, then commit and push to GitHub.
+```
+
+### Follow-up prompt
+
+```text
+The images/ folder is now installed in AIGuide. Please verify that all five SVG files exist and proceed with my previous prompt.
+
+Leave the Chapter 8 images unreferenced until we create network.md.
+
+Record the results in prompts.md, commit and push.
+```
+
+### Results
+
+Verified all five SVG files and added three relative image references with descriptive alt text to [Chapter 7](neuron.md). Documented the purpose of the image folder in the README. The two Chapter 8 assets are included for future use. Existing educational content, examples, and navigation were preserved.

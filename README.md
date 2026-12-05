@@ -44,6 +44,10 @@ deno run examples/bytes.js
 - [examples/math.js](examples/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
 - [examples/nn.js](examples/nn.js) — exports the ReLU, sigmoid, and tanh activation functions and a neuron that applies a chosen activation to a weighted sum plus bias.
 
+## Educational diagrams
+
+The [images/](images/) folder contains reusable educational SVG diagrams.
+
 ## Development prompts
 
 [Prompt history](prompts.md) records the prompts used to develop this guide.

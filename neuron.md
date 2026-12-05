@@ -17,6 +17,8 @@ flowchart LR
     A --> O["Output"]
 ```
 
+![A neuron combines weighted inputs, adds a bias, and applies an activation to produce an output.](images/neuron.svg)
+
 ## Weighted sum
 
 The example imports `dot()` from [examples/math.js](examples/math.js). As in [Vectors and Matrices](vectors.md), the dot product multiplies corresponding entries and adds the products. With inputs `[1, 2, 3]` and weights `[0.2, 0.5, -0.3]`, the calculation is `1 × 0.2 + 2 × 0.5 + 3 × (-0.3) = 0.3`.
@@ -34,6 +36,8 @@ The bias shifts the weighted sum by the same amount for every input. We call the
 An activation function takes `z` and returns the neuron's output. A nonlinear activation lets a network combine layers to represent relationships that a single affine transformation cannot describe.
 
 An **affine transformation** multiplies by weights and adds a bias. With no nonlinear activation between layers, the outputs of one affine transformation feed into another. For example, `w₂(w₁x + b₁) + b₂` expands to `(w₂w₁)x + (w₂b₁ + b₂)`. This is still a weight times the input plus a bias. The same reasoning holds with weight matrices, so adding more affine layers alone still gives one affine transformation.
+
+![Comparison of linear and nonlinear responses, illustrating how nonlinear activation changes what layers can represent.](images/linear-nonlinear.svg)
 
 ## ReLU
 
@@ -70,6 +74,8 @@ In the third test, the larger third input increases the negative contribution. R
 | 0 | 0 | 0.5000 | 0.0000 |
 | 1 | 1 | 0.7311 | 0.7616 |
 | 2 | 2 | 0.8808 | 0.9640 |
+
+![Graphs comparing the output curves of ReLU, sigmoid, and tanh.](images/activation-functions.svg)
 
 ## Passing functions as arguments
 
