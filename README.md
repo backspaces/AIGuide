@@ -13,18 +13,20 @@ Our goal is to understand how language models work by building small, readable e
 5. [Vectors and Matrices](vectors.md) — working with lists and grids of numbers.
 6. [Embeddings](embeddings.md) — looking up and comparing token vectors.
 7. [A Single Neuron](neuron.md) — combining inputs, weights, bias, and activation.
-8. [Neural Networks](network.md) — connecting neurons into layers and running a forward pass.
+8. [Neural Layers](layer.md) — combining neurons that share the same inputs.
+9. [Neural Networks](network.md) — connecting layers and running a forward pass.
+10. [Random Networks](random-networks.md) — initializing networks from their dimensions.
 
 ## Planned chapters
 
-9. Loss functions
-10. Gradient descent
-11. Backpropagation
-12. Bigram language models
-13. Attention
-14. Transformers
-15. Training
-16. Inference
+11. Loss functions
+12. Gradient descent
+13. Backpropagation
+14. Bigram language models
+15. Attention
+16. Transformers
+17. Training
+18. Inference
 
 ## Running examples
 
@@ -37,8 +39,9 @@ deno run examples/bytes.js
 ## Examples
 
 - [bytes.js](examples/bytes.js) — encode and decode UTF-8 text.
+- [layer.js](examples/layer.js) — compare two individual neurons with a dense layer.
 - [network.js](examples/network.js) — build and run a network with handwritten weights and biases.
-- [network-random.js](examples/network-random.js) — initialize a random network and inspect each layer’s output.
+- [random-networks.js](examples/random-networks.js) — initialize a random network and inspect each layer’s output.
 
 ## Reusable Modules
 

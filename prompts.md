@@ -1264,3 +1264,175 @@ Commit and push to GitHub.
 ### Results
 
 Separated the handwritten and random experiments into two runnable files and linked both in the README. [Chapter 8](network.md) now has two parts with separate listings, commands, and output blocks. The random sample remains the run used by the forward-pass illustration. Both scripts ran in Deno, and the reusable library files and all seven illustrations were preserved.
+
+## Chapters 8–10: Neural Layers, Neural Networks, and Random Networks
+
+**Date** December 7, 2026
+
+**Purpose** Give each experiment its own runnable example and chapter so readers can study one concept at a time.
+
+### Original prompt
+
+```text
+Let's reorganize the Neural Networks material in AIGuide into three smaller, independent chapters.
+
+
+
+Our goal is to maintain our original educational philosophy: small, readable JavaScript examples, one concept at a time, with accompanying Markdown explanations and illustrations.
+
+## 1. Chapter 8 — Neural Layers
+
+Create:
+
+- examples/layer.js
+- layer.md
+
+Move the appropriate material from the existing network.js and network.md into these files.
+
+
+
+Cover:
+
+- Multiple neurons receiving the same inputs.
+- Organizing weights into a matrix.
+- Organizing biases into a vector.
+- Understanding the layer() function and its map callback.
+- Comparing individual neuron calls with a layer call.
+- Understanding a fully connected (dense) layer.
+
+Include the existing dense-layer.svg illustration.
+
+## 2. Chapter 9 — Neural Networks
+
+Retain:
+
+- examples/network.js
+- network.md
+
+Simplify these files to focus on:
+
+- Connecting multiple layers.
+- Using one layer's outputs as the next layer's inputs.
+- Representing a network as an array of layer objects.
+- Understanding the network() function.
+- Understanding the forward pass.
+- Our handwritten network that produces [1.5].
+
+Include:
+
+- neural-network.svg
+- neural-network-symbolic.svg
+- network-execution-hierarchy.svg
+
+## 3. Chapter 10 — Random Networks
+
+Create:
+
+- examples/random-networks.js
+- random-networks.md
+
+Move the remaining random network experiments and explanations into these files.
+
+
+
+Cover:
+
+- randomLayer()
+- randomNetwork()
+- Creating networks from an array of dimensions.
+- Our [3, 4, 2, 1] example.
+- Counting neurons, weights, biases and parameters.
+- Running randomly initialized networks.
+- Examining intermediate layer outputs.
+- Understanding zero outputs with ReLU.
+- The distinction between random and learned weights.
+
+Include:
+
+- random-network.svg
+- network-forward-pass.svg
+- network-creation-hierarchy.svg
+
+The plural filename random-networks allows us to add further experiments with random initialization and different architectures later. Do not implement those additional experiments now.
+
+## 4. Reusable library functions
+
+Keep lib/nn.js, lib/math.js and lib/bpe.js unchanged.
+
+
+
+All eight neural network functions should remain together in lib/nn.js.
+
+
+
+Each runnable example should import only the functions it needs and contain its own input data. Do not introduce dependencies between example files.
+
+## 5. Documentation
+
+Each chapter should include:
+
+- Step-by-step explanations.
+- Relevant code snippets.
+- Complete JavaScript source listing.
+- Clickable relative links to source files.
+- Appropriate SVG illustrations.
+- Deno run command.
+- Actual sample console output.
+- Previous and Next Chapter navigation.
+
+Preserve all existing educational content and illustrations, distributing them among the appropriate chapters.
+
+
+
+Update README.md and all affected chapter navigation.
+
+
+
+The revised chapter sequence is:
+
+1. Characters and Bytes
+2. Tokenization
+3. Vocabulary and Token IDs
+4. Encoding and Decoding
+5. Vectors and Matrices
+6. Embeddings
+7. A Single Neuron
+8. Neural Layers
+9. Neural Networks
+10. Random Networks
+11. Loss Functions
+12. Gradient Descent
+13. Backpropagation
+14. Bigram Language Models
+15. Attention
+16. Transformers
+17. Training
+18. Inference
+
+Chapters 11–18 remain planned chapters. Do not create them yet.
+
+## 6. Verification
+
+Run all JavaScript examples using Deno.
+
+
+
+Verify that:
+
+- All examples run independently.
+- The handwritten network still returns [1.5].
+- The random network's final output matches its last intermediate layer output.
+- Markdown code listings match the actual source files.
+- All relative links and SVG references resolve.
+- All existing educational content is preserved.
+
+Record this complete prompt and a summary of the results in prompts.md.
+
+
+
+Commit and push to GitHub.
+```
+
+### Results
+
+Divided the material among [Neural Layers](layer.md), [Neural Networks](network.md), and [Random Networks](random-networks.md), with an independent script for each. The explanations, numerical examples, and all seven SVGs were redistributed. Updated the README and chapter navigation. All ten examples ran in Deno. The handwritten network returned `[1.5]`, and the random network's final output matched its last logged layer. The library modules stayed unchanged.

@@ -188,4 +188,4 @@ No Deno permissions are required.
 
 ## Next chapter
 
-In [Chapter 8: Neural Networks](network.md), we will combine neurons into layers and pass one layer's outputs to the next.
+In [Chapter 8: Neural Layers](layer.md), we will give several neurons the same inputs and collect their outputs in a layer.
