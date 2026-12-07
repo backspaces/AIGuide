@@ -210,7 +210,7 @@ As always, use plain JavaScript, no external dependencies, and favor simplicity 
 
 ### Results
 
-Extracted the five BPE functions into [examples/bpe.js](examples/bpe.js) and used them in [examples/encoding.js](examples/encoding.js). Deno confirmed the learned rules `["a,n", "b,an"]`, the vocabulary `["b", "a", "n", "an", "ban"]`, and the round trip from `banana` to `[4, 3, 1]` and back.
+Extracted the five BPE functions into [examples/bpe.js](lib/bpe.js) and used them in [examples/encoding.js](examples/encoding.js). Deno confirmed the learned rules `["a,n", "b,an"]`, the vocabulary `["b", "a", "n", "an", "ban"]`, and the round trip from `banana` to `[4, 3, 1]` and back.
 
 ## Chapter 4: Completing the Encoding and Decoding Documentation
 
@@ -740,7 +740,7 @@ Continue using plain JavaScript, Deno, and no dependencies. Favor readability ov
 
 ### Results
 
-Added [examples/math.js](examples/math.js) with ten exports copied from the two teaching examples and linked both reusable modules from the README. All ten exports passed direct checks in Deno, and the vectors, embeddings, and neuron scripts ran successfully. The local neuron draft only defines and prints inputs, weights, and bias, so it had no dot product to replace and stayed outside the commit.
+Added [examples/math.js](lib/math.js) with ten exports copied from the two teaching examples and linked both reusable modules from the README. All ten exports passed direct checks in Deno, and the vectors, embeddings, and neuron scripts ran successfully. The local neuron draft only defines and prints inputs, weights, and bias, so it had no dot product to replace and stayed outside the commit.
 
 ## Chapter 7: A Single Neuron
 
@@ -968,7 +968,7 @@ Commit and push to GitHub.
 
 ### Results
 
-Added [examples/nn.js](examples/nn.js) and linked it from the README. Its four implementations match the original neuron example. Deno verified all four exports, including default ReLU and explicit sigmoid and tanh activations for the neuron. The module runs silently, and the teaching example is unchanged.
+Added [examples/nn.js](lib/nn.js) and linked it from the README. Its four implementations match the original neuron example. Deno verified all four exports, including default ReLU and explicit sigmoid and tanh activations for the neuron. The module runs silently, and the teaching example is unchanged.
 
 ## Chapter 7: Integrating Educational SVG Diagrams
 
@@ -1034,3 +1034,44 @@ Record the results in prompts.md, commit and push.
 ### Results
 
 Verified all five SVG files and added three relative image references with descriptive alt text to [Chapter 7](neuron.md). Documented the purpose of the image folder in the README. The two Chapter 8 assets are included for future use. Existing educational content, examples, and navigation were preserved.
+
+## Separating Reusable Libraries from Runnable Examples
+
+**Date** December 7, 2026
+
+**Purpose** Give reusable functions and runnable teaching examples separate directories and update their references.
+
+### Original prompt
+
+```text
+Let's reorganize AIGuide to separate reusable library functions from runnable examples.
+
+1. Fix examples/nn.js by removing the duplicate import and duplicate function definitions. It should contain exactly six exported functions: relu, sigmoid, tanh, neuron, layer and network.
+2. Create a lib/ directory at the repository root.
+3. Move these three files from examples/ to lib/:
+   - bpe.js
+   - math.js
+   - nn.js
+4. Update all JavaScript imports to reflect the new locations.
+5. Update all affected Markdown links, code snippets and descriptions, including README.md.
+6. Explain the directory structure in README.md:
+   - lib/ — reusable library functions
+   - examples/ — runnable educational examples
+   - images/ — educational SVG diagrams
+   - Root Markdown files — chapters and explanations
+7. Run all JavaScript examples using Deno to verify that nothing has broken.
+
+Preserve our existing educational content, images and chapter navigation. Do not introduce new functionality or dependencies.
+
+
+
+Record this complete prompt and a summary of the results in prompts.md.
+
+
+
+Commit and push to GitHub.
+```
+
+### Results
+
+Moved the three reusable modules into [lib/](lib/) and updated example imports, chapter listings, and documentation links. The saved neural network module already contained one import and the six requested exports, which were verified after the move. All eight runnable examples passed with Deno, including the existing network example.

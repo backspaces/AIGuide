@@ -1,4 +1,4 @@
-import { dot } from './math.js'
+import { dot } from '../lib/math.js'
 
 const inputs = [1, 2, 3]
 const weights = [0.2, 0.5, -0.3]

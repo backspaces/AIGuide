@@ -40,13 +40,16 @@ deno run examples/bytes.js
 
 ## Reusable Modules
 
-- [examples/bpe.js](examples/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
-- [examples/math.js](examples/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
-- [examples/nn.js](examples/nn.js) — exports the ReLU, sigmoid, and tanh activation functions and a neuron that applies a chosen activation to a weighted sum plus bias.
+- [lib/bpe.js](lib/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
+- [lib/math.js](lib/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
+- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions plus functions for a single neuron, a dense layer, and a network of layers.
 
-## Educational diagrams
+## Directory structure
 
-The [images/](images/) folder contains reusable educational SVG diagrams.
+- [lib/](lib/) — reusable library functions.
+- [examples/](examples/) — runnable educational examples.
+- [images/](images/) — reusable educational SVG diagrams.
+- Root Markdown files — chapters and explanations.
 
 ## Development prompts
 

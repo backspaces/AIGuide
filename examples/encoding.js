@@ -1,4 +1,4 @@
-import { train, merge } from './bpe.js'
+import { train, merge } from '../lib/bpe.js'
 
 const trainingText = 'banana'
 const { rules } = train([...trainingText], 2, 1)

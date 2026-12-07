@@ -21,7 +21,7 @@ flowchart LR
 
 ## Weighted sum
 
-The example imports `dot()` from [examples/math.js](examples/math.js). As in [Vectors and Matrices](vectors.md), the dot product multiplies corresponding entries and adds the products. With inputs `[1, 2, 3]` and weights `[0.2, 0.5, -0.3]`, the calculation is `1 × 0.2 + 2 × 0.5 + 3 × (-0.3) = 0.3`.
+The example imports `dot()` from [lib/math.js](lib/math.js). As in [Vectors and Matrices](vectors.md), the dot product multiplies corresponding entries and adds the products. With inputs `[1, 2, 3]` and weights `[0.2, 0.5, -0.3]`, the calculation is `1 × 0.2 + 2 × 0.5 + 3 × (-0.3) = 0.3`.
 
 Increasing an input with a positive weight raises the sum. Increasing an input with a negative weight lowers it. Here, the third input contributes `-0.9` before we add the bias.
 
@@ -99,7 +99,7 @@ We chose the weights and bias by hand. In a trained neural network, training adj
 Source [examples/neuron.js](examples/neuron.js)
 
 ```js
-import { dot } from './math.js'
+import { dot } from '../lib/math.js'
 
 const inputs = [1, 2, 3]
 const weights = [0.2, 0.5, -0.3]

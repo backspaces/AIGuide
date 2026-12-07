@@ -10,7 +10,7 @@ The training text is the example we use to discover reusable pieces. Here, `trai
 
 ## Learning the merge rules
 
-The reusable [examples/bpe.js](examples/bpe.js) module exports five functions from the earlier tokenization example.
+The reusable [lib/bpe.js](lib/bpe.js) module exports five functions from the earlier tokenization example.
 
 | Function | What it does |
 |---|---|
@@ -43,7 +43,7 @@ Training runs once per script execution. Each call to `encode()` reuses the same
 Source [examples/encoding.js](examples/encoding.js)
 
 ```js
-import { train, merge } from './bpe.js'
+import { train, merge } from '../lib/bpe.js'
 
 const trainingText = 'banana'
 const { rules } = train([...trainingText], 2, 1)
