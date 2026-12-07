@@ -1436,3 +1436,52 @@ Commit and push to GitHub.
 ### Results
 
 Divided the material among [Neural Layers](layer.md), [Neural Networks](network.md), and [Random Networks](random-networks.md), with an independent script for each. The explanations, numerical examples, and all seven SVGs were redistributed. Updated the README and chapter navigation. All ten examples ran in Deno. The handwritten network returned `[1.5]`, and the random network's final output matched its last logged layer. The library modules stayed unchanged.
+
+## Chapter 8: Labeling Dense Layer Weights and Biases
+
+**Date** December 7, 2026
+
+**Purpose** Show the exact parameters from the dense-layer example on the diagram.
+
+### Original prompt
+
+```text
+Update images/dense-layer.svg to include the actual weights and biases from examples/layer.js.
+
+
+
+Label each connecting line with its weight:
+
+- Input 1 → upper neuron: 0.2
+- Input 2 → upper neuron: 0.5
+- Input 3 → upper neuron: -0.3
+- Input 1 → lower neuron: 0.4
+- Input 2 → lower neuron: -0.2
+- Input 3 → lower neuron: 0.6
+
+Label the upper neuron's bias as 0.1 and the lower neuron's bias as -0.2.
+
+
+
+Preserve the input values [1, 2, 3] and output values [0.4, 1.6].
+
+
+
+Make sure the weight labels are clearly associated with their respective lines and do not overlap.
+
+
+
+Preserve the existing SVG style and filename so that layer.md automatically displays the updated illustration.
+
+
+
+Verify the numerical labels against layer.js.
+
+
+
+Record this prompt and results in prompts.md, then commit and push to GitHub.
+```
+
+### Results
+
+Updated [the dense-layer diagram](images/dense-layer.svg) in place. Its six weight labels and two bias labels match the example, and the input and rounded output labels are preserved. The weight labels sit on separated portions of the lines with white backgrounds. The existing reference in [Chapter 8](layer.md) resolves to the updated diagram.
