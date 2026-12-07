@@ -1485,3 +1485,27 @@ Record this prompt and results in prompts.md, then commit and push to GitHub.
 ### Results
 
 Updated [the dense-layer diagram](images/dense-layer.svg) in place. Its six weight labels and two bias labels match the example, and the input and rounded output labels are preserved. The weight labels sit on separated portions of the lines with white backgrounds. The existing reference in [Chapter 8](layer.md) resolves to the updated diagram.
+
+## Chapter 8: Showing the Dense Layer Parameters
+
+**Date** December 7, 2026
+
+**Purpose** Connect the diagram's neuron labels to the weight matrix and bias vector in the JavaScript example.
+
+### Original prompt
+
+```text
+Immediately below the dense-layer.svg illustration in layer.md, show the actual weight matrix and bias vector from layer.js.
+
+Include a small table identifying each neuron's weight vector, bias and output.
+
+Explain that each row of the weight matrix is the weight vector of one neuron.
+
+Preserve the existing illustration, which is nicely done. No JavaScript changes are needed.
+
+Record the prompt and results in prompts.md, then commit and push to GitHub.
+```
+
+### Results
+
+Added the exact weight matrix and bias vector below the illustration in [Chapter 8](layer.md), followed by a table pairing each neuron with its weights, bias, and rounded output. Verified the values against the script and a Deno run. The illustration and JavaScript were preserved.
