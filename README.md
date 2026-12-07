@@ -37,6 +37,8 @@ deno run examples/bytes.js
 ## Examples
 
 - [bytes.js](examples/bytes.js) — encode and decode UTF-8 text.
+- [network.js](examples/network.js) — build and run a network with handwritten weights and biases.
+- [network-random.js](examples/network-random.js) — initialize a random network and inspect each layer’s output.
 
 ## Reusable Modules
 

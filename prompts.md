@@ -1179,3 +1179,88 @@ Commit and push to GitHub.
 ### Results
 
 Added [Chapter 8](network.md) with a worked walkthrough, seven illustrations, the complete example, and output from a Deno run. Verified the network's 29 parameters and the agreement between the final forward-pass output and the last layer output. Synchronized Chapter 7 with the new activation-table heading, updated navigation, and ran all eight examples with Deno. The commit includes the existing JavaScript edits as written.
+
+## Chapter 8: Separating the Handwritten and Random Examples
+
+**Date** December 7, 2026
+
+**Purpose** Give the two Chapter 8 experiments independent scripts while keeping their explanations together.
+
+### Original prompt
+
+````text
+Refactor Chapter 8 of AIGuide to separate the handwritten and randomly generated network experiments.
+
+
+
+The current examples/network.js contains both. Split it into:
+
+
+
+**1. examples/network.js**
+
+
+
+Keep the handwritten example, from the imports and inputs through:
+```javascript
+console.log('network', network(inputs, layers))
+```
+
+Import only neuron, layer, and network from lib/nn.js.
+
+
+
+**2. examples/network-random.js**
+
+
+
+Move the remaining experiments into this new file:
+
+- randomLayer(3, 2)
+- randomNetwork([3, 4, 2, 1])
+- Running the generated network
+- Logging intermediate layer outputs
+
+Give this file its own inputs and import only the functions it needs from lib/nn.js.
+
+
+
+**3. network.md**
+
+
+
+Keep this as one Chapter 8 document with two clearly marked parts:
+
+- Part 1: Building a Network
+- Part 2: Generating a Random Network
+
+Update code links, code listings, commands, and sample console output to match the new files. Preserve all existing explanations, numerical examples, seven SVG illustrations, and chapter navigation.
+
+
+
+**4. README.md**
+
+
+
+Add clickable links to both examples.
+
+
+
+Do not change lib/nn.js or lib/math.js. Do not add dependencies or new functionality.
+
+
+
+Run both examples with Deno and verify the results.
+
+
+
+Record this complete prompt and a results summary in prompts.md.
+
+
+
+Commit and push to GitHub.
+````
+
+### Results
+
+Separated the handwritten and random experiments into two runnable files and linked both in the README. [Chapter 8](network.md) now has two parts with separate listings, commands, and output blocks. The random sample remains the run used by the forward-pass illustration. Both scripts ran in Deno, and the reusable library files and all seven illustrations were preserved.
