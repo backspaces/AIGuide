@@ -1075,3 +1075,107 @@ Commit and push to GitHub.
 ### Results
 
 Moved the three reusable modules into [lib/](lib/) and updated example imports, chapter listings, and documentation links. The saved neural network module already contained one import and the six requested exports, which were verified after the move. All eight runnable examples passed with Deno, including the existing network example.
+
+## Chapter 8: Neural Networks
+
+**Date** December 7, 2026
+
+**Purpose** Create a study guide for the network example, from the first two neurons through random initialization and a forward pass.
+
+### Original prompt
+
+```text
+Let's complete Chapter 8 of AIGuide: Neural Networks.
+
+
+
+Create network.md as a detailed educational companion to the current examples/network.js.
+
+
+
+The purpose of this chapter is to help me study and understand every line of network.js, not merely summarize what it does.
+
+
+
+Read the current versions of:
+
+- examples/network.js
+- examples/neuron.js
+- lib/nn.js
+- lib/math.js
+- neuron.md
+- embeddings.md
+- README.md
+- The existing SVG files in images/
+
+Organize the chapter in the same order as the experiments in network.js:
+
+1. Multiple neurons receiving the same inputs.
+2. Organizing weights and biases into a layer.
+3. Understanding the layer() implementation, including its map callback.
+4. Connecting two layers.
+5. Representing a network as an array of layer objects.
+6. Understanding network() and the forward pass.
+7. Creating random layers with randomLayer().
+8. Creating complete networks with randomNetwork().
+9. Examining the intermediate outputs of each layer.
+10. The architecture of our reusable library functions.
+
+Include code snippets, explanations, numerical examples, console output and the complete network.js listing.
+
+
+
+Explain the dimensions of every weight matrix and bias vector. For the network dimensions [3, 4, 2, 1], explain why there are seven neurons, 22 weights, seven biases and 29 parameters.
+
+
+
+Explain why random networks can produce zero outputs with ReLU and zero biases. Make clear that random weights are not learned weights.
+
+
+
+**Illustrations**
+
+
+
+Inspect and reuse our existing SVG illustrations where appropriate. Create additional SVGs in images/ as needed:
+
+- dense-layer.svg — three inputs and two neurons.
+- neural-network.svg — our handwritten numerical network, with actual weights, biases and outputs.
+- neural-network-symbolic.svg — the same network using symbolic variable names.
+- random-network.svg — the [3, 4, 2, 1] architecture.
+- network-forward-pass.svg — intermediate neuron outputs during a forward pass.
+- network-creation-hierarchy.svg — randomNetwork → randomLayer → randomMatrix → randomVector.
+- network-execution-hierarchy.svg — network → layer → neuron → dot and activation.
+
+Embed these illustrations in the appropriate sections of network.md using relative Markdown image links.
+
+
+
+Make the SVGs readable in GitHub, GitHub Pages, VS Code and Typora. Preserve existing illustrations unless they need correction.
+
+
+
+**Additional updates**
+
+- Synchronize neuron.md with my recent console.log heading added to examples/neuron.js, including its sample output.
+- Update README.md to include Chapter 8.
+- Add a clickable Next Chapter link in neuron.md.
+- Include a preview of Chapter 9 — Loss Functions — in network.md.
+- Use clickable relative links to our JavaScript source files.
+- Preserve all existing educational content.
+- Do not introduce new JavaScript functionality or dependencies.
+
+Run all JavaScript examples using Deno and verify the documentation against the actual results. Note that random output varies between runs.
+
+
+
+Record this complete prompt and a summary of the results in prompts.md.
+
+
+
+Commit and push to GitHub.
+```
+
+### Results
+
+Added [Chapter 8](network.md) with a worked walkthrough, seven illustrations, the complete example, and output from a Deno run. Verified the network's 29 parameters and the agreement between the final forward-pass output and the last layer output. Synchronized Chapter 7 with the new activation-table heading, updated navigation, and ran all eight examples with Deno. The commit includes the existing JavaScript edits as written.

@@ -41,6 +41,7 @@ function tanh(x) {
     return Math.tanh(x)
 }
 
+console.log('x, relu, sigmoid, tanh')
 for (const x of [-2, -1, 0, 1, 2]) {
     console.log(x, relu(x), sigmoid(x), tanh(x))
 }

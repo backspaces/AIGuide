@@ -13,10 +13,10 @@ Our goal is to understand how language models work by building small, readable e
 5. [Vectors and Matrices](vectors.md) — working with lists and grids of numbers.
 6. [Embeddings](embeddings.md) — looking up and comparing token vectors.
 7. [A Single Neuron](neuron.md) — combining inputs, weights, bias, and activation.
+8. [Neural Networks](network.md) — connecting neurons into layers and running a forward pass.
 
 ## Planned chapters
 
-8. Neural networks
 9. Loss functions
 10. Gradient descent
 11. Backpropagation
@@ -42,7 +42,7 @@ deno run examples/bytes.js
 
 - [lib/bpe.js](lib/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
 - [lib/math.js](lib/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
-- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions plus functions for a single neuron, a dense layer, and a network of layers.
+- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions plus functions for a single neuron, dense layers, forward passes, and random initialization.
 
 ## Directory structure
 

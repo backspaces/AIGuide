@@ -142,6 +142,7 @@ function tanh(x) {
     return Math.tanh(x)
 }
 
+console.log('x, relu, sigmoid, tanh')
 for (const x of [-2, -1, 0, 1, 2]) {
     console.log(x, relu(x), sigmoid(x), tanh(x))
 }
@@ -170,6 +171,7 @@ neuron output 0.4
 neuron 1 0.4
 neuron 2 1.4000000000000001
 neuron 3 0
+x, relu, sigmoid, tanh
 -2 0 0.11920292202211755 -0.9640275800758169
 -1 0 0.2689414213699951 -0.7615941559557649
 0 0 0.5 0
@@ -186,4 +188,4 @@ No Deno permissions are required.
 
 ## Next chapter
 
-In **Chapter 8: Neural Networks**, we will combine neurons into layers and pass one layer's outputs to the next.
+In [Chapter 8: Neural Networks](network.md), we will combine neurons into layers and pass one layer's outputs to the next.
