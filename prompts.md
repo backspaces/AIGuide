@@ -1555,3 +1555,47 @@ Preserve all explanations and illustrations. Record the prompt and results in pr
 ### Results
 
 Added the weight and bias logs immediately after the input log. The complete source listing and console output in [Chapter 8](layer.md) match the updated script and a fresh Deno run. The explanations and illustrations were preserved.
+
+## Chapter 9: Labeling Neural Network Connections
+
+**Date** December 8, 2026
+
+**Purpose** Make the numerical network's weights and biases readable directly on the diagram.
+
+### Original prompt
+
+```text
+Improve the numerical neural network diagram in Chapter 9 (`network.md`).
+
+
+
+Modify `images/neural-network.svg` to follow the visual style of the weighted connections diagram in Chapter 8 (`layer.md`).
+
+- Place each weight directly on its connection line, with a small gap in the line for the label.
+- Layer 1, neuron 1: weights 0.2, 0.5, -0.3.
+- Layer 1, neuron 2: weights 0.4, -0.2, 0.6.
+- Layer 2: weights 0.3, 0.8.
+- Display the biases beside their respective neurons: 0.1, -0.2, and 0.1.
+- Retain the input values 1, 2, 3 and neuron outputs 0.4, 1.6, and 1.5.
+- Retain the existing node colors and layer labels.
+- Increase horizontal spacing if necessary to avoid overlapping labels and connections.
+- Remove the redundant weight and bias descriptions beneath the diagram.
+
+Keep the symbolic network diagram unchanged.
+
+
+
+Verify that all weights are associated with the correct connections by comparing the diagram with `examples/network.js`.
+
+
+
+Do not modify the JavaScript.
+
+
+
+Record the prompt and results in `prompts.md`, then commit and push to GitHub.
+```
+
+### Results
+
+Updated the [numerical diagram](images/neural-network.svg) with eight inline weights and three adjacent bias labels. Widened the diagram to keep labels clear of other connections and removed the redundant notes below. Verified the connection values against the script and the outputs against Deno. The symbolic diagram and JavaScript were preserved.
