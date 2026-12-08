@@ -1,4 +1,4 @@
-import { layer, network } from '../lib/nn.js'
+import { layer, network, relu, sigmoid } from '../lib/nn.js'
 
 const inputs = [1, 2, 3]
 
@@ -25,3 +25,10 @@ const layers = [
 ]
 
 console.log('network', network(inputs, layers))
+
+const mixedLayers = [
+    { weights: weights, biases: biases, activation: relu },
+    { weights: weights2, biases: biases2, activation: sigmoid },
+]
+
+console.log('mixed activations', network(inputs, mixedLayers))

@@ -1599,3 +1599,88 @@ Record the prompt and results in `prompts.md`, then commit and push to GitHub.
 ### Results
 
 Updated the [numerical diagram](images/neural-network.svg) with eight inline weights and three adjacent bias labels. Widened the diagram to keep labels clear of other connections and removed the redundant notes below. Verified the connection values against the script and the outputs against Deno. The symbolic diagram and JavaScript were preserved.
+
+## Chapter 9: Choosing Activation Functions
+
+**Date** December 8, 2026
+
+**Purpose** Explain the mixed-activation experiment and distinguish learned parameters from choices about the architecture.
+
+### Original prompt
+
+````text
+Update Chapter 9 (`network.md`) to include our new experiment with different activation functions.
+
+
+
+Read the current `examples/network.js`, `lib/nn.js`, and `network.md`.
+
+
+
+Add a section titled **Choosing Activation Functions**.
+
+
+
+Explain:
+
+- Activation functions are applied individually to each neuron, after calculating its weighted sum and adding its bias.
+- In our implementation, all neurons within a layer share the same activation function.
+- Different layers, including hidden layers, can use different activation functions.
+- When an activation is omitted, our implementation defaults to ReLU.
+- Our existing architecture already supports these choices without modifying `lib/nn.js`.
+
+Include our new `mixedLayers` experiment from `examples/network.js`.
+
+
+
+Explain why changing the output activation from ReLU to sigmoid changes the result from 1.5 to 0.8175744761936437, even though the weights and biases remain unchanged.
+
+
+
+Create an SVG diagram named `images/mixed-activations.svg` showing a network with:
+
+- 2 inputs
+- Hidden layer 1: 3 neurons, ReLU
+- Hidden layer 2: 3 neurons, Tanh
+- Hidden layer 3: 2 neurons, ReLU
+- Output layer: 1 neuron, Sigmoid
+
+Clearly label each layer and its activation function. Follow our existing SVG visual conventions.
+
+
+
+Introduce the distinction between parameters and hyperparameters:
+
+- Parameters: weights and biases, learned during training.
+- Hyperparameters: number of layers, number of neurons per layer, and choice of activation functions, generally chosen by the designer.
+
+Update the complete source and console output sections.
+
+
+
+Verify with `deno run examples/network.js`.
+
+
+
+Expected output:
+```css
+layer1 [ 0.4, 1.5999999999999999 ]
+layer2 [ 1.5 ]
+network [ 1.5 ]
+mixed activations [ 0.8175744761936437 ]
+```
+
+Preserve all existing explanations, diagrams, and relative links.
+
+
+
+Do not modify the JavaScript or introduce additional dependencies.
+
+
+
+Record the prompt and results in `prompts.md`, then commit and push to GitHub.
+````
+
+### Results
+
+Added the mixed-activation walkthrough and architecture diagram to [Chapter 9](network.md). The live Deno output matched all four expected lines, and the chapter listing matches the existing local JavaScript. Included that JavaScript edit as written so the published example matches the chapter.

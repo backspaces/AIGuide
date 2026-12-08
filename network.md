@@ -53,12 +53,35 @@ During **execution**, `network()` calls `layer()` for each layer. The layer call
 
 ![Execution calls descend from network to layer to neuron, which calls dot and the activation function.](images/network-execution-hierarchy.svg)
 
+## Choosing Activation Functions
+
+Each neuron computes its own weighted sum, adds its own bias, and applies the activation to that single value. In our implementation, all neurons in a layer share the same activation function. `layer()` passes the same function to each `neuron()` call, and each neuron applies it independently to its own result.
+
+Different layers, including hidden layers, can use different activations. `network()` already passes each layer object's `activation` property to `layer()`. When that property is omitted, its value is `undefined`, so the layer uses its default, ReLU. We can make these choices in the layer objects using the existing [lib/nn.js](lib/nn.js) interface.
+
+```js
+const mixedLayers = [
+    { weights: weights, biases: biases, activation: relu },
+    { weights: weights2, biases: biases2, activation: sigmoid },
+]
+
+console.log('mixed activations', network(inputs, mixedLayers))
+```
+
+The first layer explicitly uses `relu`, so its outputs are the same as before. The output neuron receives the same values and uses the same weights and bias, so its pre-activation value is still `1.5`. ReLU passes that positive number through. Sigmoid instead computes `1 / (1 + Math.exp(-1.5))`, which gives `0.8175744761936437`.
+
+The diagram shows a separate architecture to illustrate how hidden layers can also mix activations.
+
+![Two inputs feed three hidden layers with 3 ReLU neurons, 3 Tanh neurons, and 2 ReLU neurons, then one Sigmoid output neuron.](images/mixed-activations.svg)
+
+**Parameters** are the weights and biases. We set them by hand here, and a training algorithm learns them in a trained network. **Hyperparameters** include the number of layers, the number of neurons per layer, and the choice of activation functions. The designer generally chooses these settings before training.
+
 ## Complete example
 
 Source [examples/network.js](examples/network.js)
 
 ```js
-import { layer, network } from '../lib/nn.js'
+import { layer, network, relu, sigmoid } from '../lib/nn.js'
 
 const inputs = [1, 2, 3]
 
@@ -85,6 +108,13 @@ const layers = [
 ]
 
 console.log('network', network(inputs, layers))
+
+const mixedLayers = [
+    { weights: weights, biases: biases, activation: relu },
+    { weights: weights2, biases: biases2, activation: sigmoid },
+]
+
+console.log('mixed activations', network(inputs, mixedLayers))
 ```
 
 Run from the repository root with Deno.
@@ -99,6 +129,7 @@ The handwritten network gives the same result each time.
 layer1 [ 0.4, 1.5999999999999999 ]
 layer2 [ 1.5 ]
 network [ 1.5 ]
+mixed activations [ 0.8175744761936437 ]
 ```
 
 No Deno permissions are required.

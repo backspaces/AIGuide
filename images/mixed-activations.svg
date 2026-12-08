@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title">
+  <title id="title">Two inputs, three hidden layers with ReLU, Tanh, and ReLU, and one sigmoid output</title>
+  <rect width="100%" height="100%" rx="12" fill="#fff"/>
+  <g fill="none" stroke="#64748b" stroke-width="2">
+    <path d="M85 110 L262 75"/>
+    <path d="M85 110 L262 145"/>
+    <path d="M85 110 L262 215"/>
+    <path d="M85 180 L262 75"/>
+    <path d="M85 180 L262 145"/>
+    <path d="M85 180 L262 215"/>
+    <path d="M262 75 L439 75"/>
+    <path d="M262 75 L439 145"/>
+    <path d="M262 75 L439 215"/>
+    <path d="M262 145 L439 75"/>
+    <path d="M262 145 L439 145"/>
+    <path d="M262 145 L439 215"/>
+    <path d="M262 215 L439 75"/>
+    <path d="M262 215 L439 145"/>
+    <path d="M262 215 L439 215"/>
+    <path d="M439 75 L616 110"/>
+    <path d="M439 75 L616 180"/>
+    <path d="M439 145 L616 110"/>
+    <path d="M439 145 L616 180"/>
+    <path d="M439 215 L616 110"/>
+    <path d="M439 215 L616 180"/>
+    <path d="M616 110 L793 145"/>
+    <path d="M616 180 L793 145"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#243247" text-anchor="middle">
+    <circle cx="85" cy="110" r="22" fill="#dbeafe" stroke="#64748b"/>
+    <circle cx="85" cy="180" r="22" fill="#dbeafe" stroke="#64748b"/>
+    <text x="85" y="257">Inputs</text>
+    <text x="85" y="280">2 inputs</text>
+    <circle cx="262" cy="75" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <circle cx="262" cy="145" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <circle cx="262" cy="215" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <text x="262" y="257">Hidden layer 1</text>
+    <text x="262" y="280">3 neurons · ReLU</text>
+    <circle cx="439" cy="75" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <circle cx="439" cy="145" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <circle cx="439" cy="215" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <text x="439" y="257">Hidden layer 2</text>
+    <text x="439" y="280">3 neurons · Tanh</text>
+    <circle cx="616" cy="110" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <circle cx="616" cy="180" r="22" fill="#dcfce7" stroke="#64748b"/>
+    <text x="616" y="257">Hidden layer 3</text>
+    <text x="616" y="280">2 neurons · ReLU</text>
+    <circle cx="793" cy="145" r="22" fill="#f3e8ff" stroke="#64748b"/>
+    <text x="793" y="257">Output layer</text>
+    <text x="793" y="280">1 neuron · Sigmoid</text>
+  </g>
+</svg>
