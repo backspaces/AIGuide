@@ -83,6 +83,8 @@ const weights = [
 const biases = [0.1, -0.2]
 
 console.log('inputs', inputs)
+console.log('weights', weights)
+console.log('biases', biases)
 
 const output1 = neuron(inputs, weights[0], biases[0])
 const output2 = neuron(inputs, weights[1], biases[1])
@@ -102,6 +104,8 @@ deno run examples/layer.js
 
 ```text
 inputs [ 1, 2, 3 ]
+weights [ [ 0.2, 0.5, -0.3 ], [ 0.4, -0.2, 0.6 ] ]
+biases [ 0.1, -0.2 ]
 outputs [ 0.4, 1.5999999999999999 ]
 layer [ 0.4, 1.5999999999999999 ]
 ```

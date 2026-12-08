@@ -10,6 +10,8 @@ const weights = [
 const biases = [0.1, -0.2]
 
 console.log('inputs', inputs)
+console.log('weights', weights)
+console.log('biases', biases)
 
 const output1 = neuron(inputs, weights[0], biases[0])
 const output2 = neuron(inputs, weights[1], biases[1])
