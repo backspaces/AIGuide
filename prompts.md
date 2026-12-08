@@ -1509,3 +1509,27 @@ Record the prompt and results in prompts.md, then commit and push to GitHub.
 ### Results
 
 Added the exact weight matrix and bias vector below the illustration in [Chapter 8](layer.md), followed by a table pairing each neuron with its weights, bias, and rounded output. Verified the values against the script and a Deno run. The illustration and JavaScript were preserved.
+
+## Chapter 8: Explaining Dense Layer Shapes
+
+**Date** December 7, 2026
+
+**Purpose** Connect the inputs, weights, biases, and outputs in the diagram to their shapes and roles in the layer.
+
+### Original prompt
+
+```text
+Immediately below the dense-layer.svg illustration in layer.md, show the inputs, weight matrix and bias vector together, using the actual values from layer.js.
+
+Include a table explaining the shape and purpose of inputs, weights, biases and outputs.
+
+Also show each neuron's weight vector, bias and output. Explain that each row of the weight matrix is the weight vector of one neuron.
+
+Preserve the existing illustration. No JavaScript changes are needed.
+
+Record the prompt and results in prompts.md, then commit and push to GitHub.
+```
+
+### Results
+
+Added the input vector to the parameter listing immediately below the illustration in [Chapter 8](layer.md) and added a shape-and-purpose table. Retained the per-neuron values and the explanation that each weight row belongs to one neuron. The listing matches the JavaScript, and the rounded outputs agree with Deno. The illustration and JavaScript were preserved.

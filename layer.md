@@ -30,6 +30,8 @@ The weight matrix has shape **2 × 3**, with one row for each of the two neurons
 ![Three inputs connect to both neurons, which output 0.4 and approximately 1.6.](images/dense-layer.svg)
 
 ```js
+const inputs = [1, 2, 3]
+
 const weights = [
     [0.2, 0.5, -0.3],
     [0.4, -0.2, 0.6],
@@ -37,6 +39,13 @@ const weights = [
 
 const biases = [0.1, -0.2]
 ```
+
+| Value | Shape | Purpose |
+|---|---|---|
+| `inputs` | Vector of length 3 | Supplies the same three values to both neurons. |
+| `weights` | 2 × 3 matrix | Gives each neuron one weight per input. |
+| `biases` | Vector of length 2 | Adds one offset to each neuron's weighted sum before activation. |
+| `outputs` | Vector of length 2 | Collects one activated value per neuron, in row order. |
 
 Each row of the weight matrix is one neuron's weight vector. The row index also selects that neuron's bias and identifies its position in the layer's output vector.
 
