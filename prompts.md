@@ -1684,3 +1684,82 @@ Record the prompt and results in `prompts.md`, then commit and push to GitHub.
 ### Results
 
 Added the mixed-activation walkthrough and architecture diagram to [Chapter 9](network.md). The live Deno output matched all four expected lines, and the chapter listing matches the existing local JavaScript. Included that JavaScript edit as written so the published example matches the chapter.
+
+## Chapter 11: Loss Functions
+
+**Date** December 8, 2026
+
+**Purpose** Explain squared error and MSE, then use the loss to understand the effect of a single network weight.
+
+### Original prompt
+
+```text
+We have completed the JavaScript experiments for Chapter 11 — Loss Functions.
+
+
+
+Read `examples/loss.js`, `lib/nn.js`, `README.md`, `network.md`, and `random-networks.md`.
+
+
+
+Create `loss.md`, following our existing chapter conventions.
+
+### Explain our six experiments
+
+1. Squared error for a single prediction.
+2. Varying predictions with a fixed target.
+3. Mean squared error (MSE) for vectors.
+4. Evaluating the loss of our handwritten neural network.
+5. Changing a single weight to reduce loss.
+6. Calculating the optimal weight of 1.1125, achieving zero loss.
+
+Include the source and explanations of `squaredError()` and `meanSquaredError()`, now exported from `lib/nn.js`.
+
+
+
+Explain that MSE assumes prediction and target vectors of equal, nonzero length.
+
+### Create educational SVG illustrations
+
+- `images/loss-prediction.svg`: The squared error parabola for predictions from 0 to 10, with target 5.
+- `images/network-loss.svg`: Our handwritten neural network, with weights on their connection lines, biases beside neurons, and the output and target feeding into the loss function.
+- `images/loss-weight.svg`: Loss as a function of the adjustable weight, showing our five experimental values and the exact minimum at 1.1125.
+
+Follow our existing SVG visual conventions.
+
+### Additional explanations
+
+Explain the nested array expression `layers[1].weights[0][1]`, including how it can be broken into three simpler statements using JavaScript references.
+
+
+
+Include the algebra showing how we calculated the optimal weight:
+
+- 2 = 0.4 × 0.3 + 1.6 × w + 0.1
+- 2 = 0.22 + 1.6 × w
+- w = (2 − 0.22) / 1.6 = 1.1125
+
+Explain the distinction between manually changing a weight and automatically learning weights.
+
+
+
+Emphasize that zero loss for this single example does not necessarily mean the network will make accurate predictions for other inputs.
+
+### Verification and publication
+
+- Include the complete current source of `examples/loss.js`.
+- Run `deno run examples/loss.js` and include its actual console output.
+- Explain the small floating-point differences.
+- Verify all existing examples still run correctly.
+- Update README chapter navigation, examples, and reusable module descriptions.
+- Update the next chapter link in `random-networks.md`.
+- End Chapter 11 with an introduction to Chapter 12 — Gradient Descent.
+- Use clickable relative links throughout.
+- Preserve our existing JavaScript implementation and educational philosophy.
+- Record the prompt and results in `prompts.md`.
+- Commit and push to GitHub.
+```
+
+### Results
+
+Added and linked [Chapter 11](loss.md), with six worked experiments, three SVG illustrations, and the verified source and Deno output. The chapter explains the nested weight reference, the optimal weight calculation, floating-point differences, and why zero loss on one example does not establish generalization. All eleven examples ran in Deno. The existing JavaScript is included as written.

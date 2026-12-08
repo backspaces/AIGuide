@@ -163,4 +163,4 @@ No Deno permissions are required.
 
 ## Next chapter
 
-In **Chapter 11: Loss Functions**, we will compare a prediction with a target and turn the difference into a number that measures how far off the prediction was.
+In [Chapter 11: Loss Functions](loss.md), we will compare a prediction with a target and turn the difference into a number that measures how far off the prediction was.
