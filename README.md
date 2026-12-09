@@ -17,10 +17,10 @@ Our goal is to understand how language models work by building small, readable e
 9. [Neural Networks](network.md) — connecting layers and running a forward pass.
 10. [Random Networks](random-networks.md) — initializing networks from their dimensions.
 11. [Loss Functions](loss.md) — measuring prediction error and exploring how one weight affects it.
+12. [Gradient Descent](gradient.md) — estimating gradients and training one parameter at a time.
 
 ## Planned chapters
 
-12. Gradient descent
 13. Backpropagation
 14. Bigram language models
 15. Attention
@@ -43,12 +43,13 @@ deno run examples/bytes.js
 - [network.js](examples/network.js) — build and run a network with handwritten weights and biases.
 - [random-networks.js](examples/random-networks.js) — initialize a random network and inspect each layer’s output.
 - [loss.js](examples/loss.js) — calculate squared error and MSE, then measure how a weight changes network loss.
+- [gradient.js](examples/gradient.js) — estimate a gradient and train a single weight or bias.
 
 ## Reusable Modules
 
 - [lib/bpe.js](lib/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
 - [lib/math.js](lib/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
-- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions plus functions for a single neuron, dense layers, forward passes, random initialization, squared error, and mean squared error.
+- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions plus functions for a single neuron, dense layers, forward passes, random initialization, squared error, mean squared error, numerical gradients, and gradient descent.
 
 ## Directory structure
 

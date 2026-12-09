@@ -1,24 +1,24 @@
 import { network, squaredError, meanSquaredError } from '../lib/nn.js'
 
-const prediction = 3
-const target = 5
+const scalarOutput = 3
+const desiredValue = 5
 
-console.log('prediction', prediction)
-console.log('target', target)
-console.log('squared error', squaredError(prediction, target))
+console.log('output', scalarOutput)
+console.log('desired', desiredValue)
+console.log('squared error', squaredError(scalarOutput, desiredValue))
 
-console.log('varying predictions')
+console.log('varying outputs')
 
 for (let p = 0; p <= 10; p++) {
-    console.log('prediction', p, 'loss', squaredError(p, target))
+    console.log('output', p, 'loss', squaredError(p, desiredValue))
 }
 
-const predictions = [3, 7, 2]
-const targets = [5, 6, 2]
+const outputs = [3, 7, 2]
+const desiredValues = [5, 6, 2]
 
-console.log('predictions', predictions)
-console.log('targets', targets)
-console.log('mean squared error', meanSquaredError(predictions, targets))
+console.log('outputs', outputs)
+console.log('desired outputs', desiredValues)
+console.log('mean squared error', meanSquaredError(outputs, desiredValues))
 
 const inputs = [1, 2, 3]
 

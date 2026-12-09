@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" role="img" aria-labelledby="title">
-  <title id="title">Network loss with target 2</title>
+  <title id="title">Network loss with desired 2</title>
   <rect width="100%" height="100%" rx="12" fill="#fff"/>
   <g font-family="Arial, sans-serif" font-size="16" fill="#243247">
-    <text x="360.00" y="32.00" text-anchor="middle">Network loss with target 2</text>
+    <text x="360.00" y="32.00" text-anchor="middle">Network loss with desired 2</text>
     <path d="M84 310.00 H680" stroke="#dbe3ed"/>
     <text x="72.00" y="315.00" text-anchor="end">0</text>
     <path d="M84 242.86 H680" stroke="#dbe3ed"/>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" role="img" aria-labelledby="title">
+  <title id="title">The first eight updates at four learning rates</title>
+  <rect width="100%" height="100%" rx="12" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#243247" font-size="15">
+    <text x="360.0" y="32.0" text-anchor="middle">The first eight updates at four learning rates</text>
+    <path d="M90 290.89 H650" stroke="#dbe3ed"/>
+    <text x="79.0" y="295.9" text-anchor="end">0.6</text>
+    <path d="M90 249.77 H650" stroke="#dbe3ed"/>
+    <text x="79.0" y="254.8" text-anchor="end">0.8</text>
+    <path d="M90 208.64 H650" stroke="#dbe3ed"/>
+    <text x="79.0" y="213.6" text-anchor="end">1</text>
+    <path d="M90 167.52 H650" stroke="#dbe3ed"/>
+    <text x="79.0" y="172.5" text-anchor="end">1.2</text>
+    <path d="M90 126.40 H650" stroke="#dbe3ed"/>
+    <text x="79.0" y="131.4" text-anchor="end">1.4</text>
+    <path d="M90 85.28 H650" stroke="#dbe3ed"/>
+    <text x="79.0" y="90.3" text-anchor="end">1.6</text>
+    <text x="90.0" y="317.0" text-anchor="middle">0</text>
+    <text x="230.0" y="317.0" text-anchor="middle">2</text>
+    <text x="370.0" y="317.0" text-anchor="middle">4</text>
+    <text x="510.0" y="317.0" text-anchor="middle">6</text>
+    <text x="650.0" y="317.0" text-anchor="middle">8</text>
+    <path d="M90 75 V295 H650" fill="none" stroke="#64748b" stroke-width="2"/>
+    <text x="370.0" y="343.0" text-anchor="middle">Updates</text>
+    <text transform="translate(23 185) rotate(-90)" text-anchor="middle">Weight</text>
+    <polyline points="90.00,249.77 160.00,246.48 230.00,243.37 300.00,240.41 370.00,237.60 440.00,234.94 510.00,232.42 580.00,230.02 650.00,227.75" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="90.00" cy="249.77" r="4" fill="#2563eb"/>
+    <circle cx="160.00" cy="246.48" r="4" fill="#2563eb"/>
+    <circle cx="230.00" cy="243.37" r="4" fill="#2563eb"/>
+    <circle cx="300.00" cy="240.41" r="4" fill="#2563eb"/>
+    <circle cx="370.00" cy="237.60" r="4" fill="#2563eb"/>
+    <circle cx="440.00" cy="234.94" r="4" fill="#2563eb"/>
+    <circle cx="510.00" cy="232.42" r="4" fill="#2563eb"/>
+    <circle cx="580.00" cy="230.02" r="4" fill="#2563eb"/>
+    <circle cx="650.00" cy="227.75" r="4" fill="#2563eb"/>
+    <path d="M105 369 h18" stroke="#2563eb" stroke-width="3"/>
+    <text x="129.0" y="374.0" text-anchor="start">0.01</text>
+    <polyline points="90.00,249.77 160.00,216.92 230.00,200.89 300.00,193.07 370.00,189.25 440.00,187.39 510.00,186.48 580.00,186.04 650.00,185.82" fill="none" stroke="#15803d" stroke-width="2.5"/>
+    <circle cx="90.00" cy="249.77" r="4" fill="#15803d"/>
+    <circle cx="160.00" cy="216.92" r="4" fill="#15803d"/>
+    <circle cx="230.00" cy="200.89" r="4" fill="#15803d"/>
+    <circle cx="300.00" cy="193.07" r="4" fill="#15803d"/>
+    <circle cx="370.00" cy="189.25" r="4" fill="#15803d"/>
+    <circle cx="440.00" cy="187.39" r="4" fill="#15803d"/>
+    <circle cx="510.00" cy="186.48" r="4" fill="#15803d"/>
+    <circle cx="580.00" cy="186.04" r="4" fill="#15803d"/>
+    <circle cx="650.00" cy="185.82" r="4" fill="#15803d"/>
+    <path d="M251 369 h18" stroke="#15803d" stroke-width="3"/>
+    <text x="275.0" y="374.0" text-anchor="start">0.1</text>
+    <polyline points="90.00,249.77 160.00,184.08 230.00,185.65 300.00,185.62" fill="none" stroke="#7e22ce" stroke-width="2.5"/>
+    <circle cx="90.00" cy="249.77" r="4" fill="#7e22ce"/>
+    <circle cx="160.00" cy="184.08" r="4" fill="#7e22ce"/>
+    <circle cx="230.00" cy="185.65" r="4" fill="#7e22ce"/>
+    <circle cx="300.00" cy="185.62" r="4" fill="#7e22ce"/>
+    <path d="M397 369 h18" stroke="#7e22ce" stroke-width="3"/>
+    <text x="421.0" y="374.0" text-anchor="start">0.2</text>
+    <polyline points="90.00,249.77 160.00,118.39 230.00,256.07 300.00,111.78 370.00,263.00 440.00,104.52 510.00,270.61 580.00,96.55 650.00,278.96" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+    <circle cx="90.00" cy="249.77" r="4" fill="#b91c1c"/>
+    <circle cx="160.00" cy="118.39" r="4" fill="#b91c1c"/>
+    <circle cx="230.00" cy="256.07" r="4" fill="#b91c1c"/>
+    <circle cx="300.00" cy="111.78" r="4" fill="#b91c1c"/>
+    <circle cx="370.00" cy="263.00" r="4" fill="#b91c1c"/>
+    <circle cx="440.00" cy="104.52" r="4" fill="#b91c1c"/>
+    <circle cx="510.00" cy="270.61" r="4" fill="#b91c1c"/>
+    <circle cx="580.00" cy="96.55" r="4" fill="#b91c1c"/>
+    <circle cx="650.00" cy="278.96" r="4" fill="#b91c1c"/>
+    <path d="M543 369 h18" stroke="#b91c1c" stroke-width="3"/>
+    <text x="567.0" y="374.0" text-anchor="start">0.4</text>
+  </g>
+</svg>

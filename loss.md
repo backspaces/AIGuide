@@ -2,49 +2,49 @@
 
 [Back to README](README.md) · [Previous chapter: Random Networks](random-networks.md)
 
-A forward pass gives us a prediction. A **loss function** compares that prediction with the result we wanted, called the **target**, and gives us a number to minimize. In this chapter, we use loss to see how one weight affects the output of our handwritten network.
+A forward pass gives us an output. A **loss function** compares that output with the desired result and gives us a number to minimize. In this chapter, we use loss to see how one weight affects the output of our handwritten network.
 
-## 1. Squared error for one prediction
+## 1. Squared error for one output
 
-The example imports two loss functions from [lib/nn.js](lib/nn.js). The first takes one prediction and one target.
+The example imports two loss functions from [lib/nn.js](lib/nn.js). The first takes one output and one desired value.
 
 ```js
-export function squaredError(prediction, target) {
-    return (prediction - target) ** 2
+export function squaredError(output, desired) {
+    return (output - desired) ** 2
 }
 ```
 
-The expression in parentheses is the error. JavaScript's `** 2` squares it, so errors above and below the target both contribute positive loss. With prediction `3` and target `5`, the error is `-2` and the squared error is `4`. An exact match gives zero.
+The expression in parentheses is the error. JavaScript's `** 2` squares it, so errors above and below the desired value both contribute positive loss. With output `3` and desired value `5`, the error is `-2` and the squared error is `4`. An exact match gives zero.
 
-## 2. Varying predictions with a fixed target
+## 2. Varying outputs with a fixed desired value
 
-The first loop keeps `target = 5` and runs `p` from 0 to 10, inclusive. The loss falls from 25 at prediction 0 to zero at 5, then rises back to 25 at 10. Predictions that are equally far from 5 have equal loss. For example, both 4 and 6 give a loss of 1. The squared error grows faster as the prediction moves farther from 5.
+The first loop keeps `desiredValue = 5` and runs `p` from 0 to 10, inclusive. The loss falls from 25 at output 0 to zero at 5, then rises back to 25 at 10. Outputs that are equally far from 5 have equal loss. For example, both 4 and 6 give a loss of 1. The squared error grows faster as the output moves farther from 5.
 
-![The squared error parabola for predictions 0 through 10, with its minimum at the target of 5.](images/loss-prediction.svg)
+![The squared error parabola for outputs 0 through 10, with its minimum at the desired value of 5.](images/loss-prediction.svg)
 
 ## 3. Mean squared error for vectors
 
 ```js
-export function meanSquaredError(predictions, targets) {
+export function meanSquaredError(outputs, desired) {
     let sum = 0
 
-    for (let i = 0; i < predictions.length; i++) {
-        sum += squaredError(predictions[i], targets[i])
+    for (let i = 0; i < outputs.length; i++) {
+        sum += squaredError(outputs[i], desired[i])
     }
 
-    return sum / predictions.length
+    return sum / outputs.length
 }
 ```
 
-At each index, the loop adds the squared error for that pair of values to `sum`. Dividing by the number of predictions gives the mean. For `[3, 7, 2]` and `[5, 6, 2]`, the errors are `[-2, 1, 0]`, so MSE is `(4 + 1 + 0) / 3 = 5 / 3`. The implementation assumes the vectors have equal, nonzero length, so every prediction has a target and the divisor is positive.
+At each index, the loop adds the squared error for that pair of values to `sum`. Dividing by the number of outputs gives the mean. For `[3, 7, 2]` and `[5, 6, 2]`, the errors are `[-2, 1, 0]`, so MSE is `(4 + 1 + 0) / 3 = 5 / 3`. The implementation assumes the vectors have equal, nonzero length, so every output has a desired value and the divisor is positive.
 
 ## 4. Evaluating the handwritten network
 
 The script uses the original handwritten network from [Chapter 9](network.md), with default ReLU in both layers. The first layer has a 2 × 3 weight matrix and two biases. It takes `[1, 2, 3]` and gives approximately `[0.4, 1.6]`. The second layer has a 1 × 2 weight matrix and one bias. It produces `[1.5]`.
 
-The target `desired` is `[2]`, a one-element vector to match the shape of the network output. With only one element, the mean is the single squared error, `(1.5 − 2)² = 0.25`.
+The desired output `desired` is `[2]`, a one-element vector to match the shape of the network output. With only one element, the mean is the single squared error, `(1.5 − 2)² = 0.25`.
 
-![The handwritten network with inline weights and neuron biases, feeding its prediction of 1.5 and a target of 2 into mean squared error for a loss of 0.25.](images/network-loss.svg)
+![The handwritten network with inline weights and neuron biases, feeding its output of 1.5 and a desired value of 2 into mean squared error for a loss of 0.25.](images/network-loss.svg)
 
 ## 5. Changing one weight
 
@@ -60,7 +60,7 @@ outputWeights[1] = weight
 
 The first two statements keep references to the existing object and array. They do not copy them. Assigning through `outputWeights` changes the same row that `network()` reads on its next forward pass.
 
-| Weight | Prediction (rounded) | Loss (rounded) |
+| Weight | Output (rounded) | Loss (rounded) |
 |---:|---:|---:|
 | 0.8 | 1.50 | 0.25 |
 | 0.9 | 1.66 | 0.1156 |
@@ -68,7 +68,7 @@ The first two statements keep references to the existing object and array. They 
 | 1.1 | 1.98 | 0.0004 |
 | 1.2 | 2.14 | 0.0196 |
 
-The prediction is still below 2 at `1.1` and above 2 at `1.2`. Loss rises again after the prediction passes the target.
+The output is still below 2 at `1.1` and above 2 at `1.2`. Loss rises again after the output passes the desired value.
 
 ![Loss versus adjustable weight, marking the five tested values and the zero-loss minimum at 1.1125.](images/loss-weight.svg)
 
@@ -82,9 +82,9 @@ The first layer's outputs stay fixed at approximately `0.4` and `1.6`. Call the 
 w = (2 − 0.22) / 1.6 = 1.1125
 ```
 
-The script sets the weight to `1.1125` and runs the network again. Deno reports output `[2]` and loss `0`. This is the minimum possible squared error for this input and target.
+The script sets the weight to `1.1125` and runs the network again. Deno reports output `[2]` and loss `0`. This is the minimum possible squared error for this input and desired value.
 
-Here we chose one weight to vary and solved for it by hand. During training, an algorithm uses loss to guide updates to the weights and biases. **Zero loss on this one example does not guarantee accurate predictions on other inputs.** We need to test other examples to see how well the network generalizes.
+Here we chose one weight to vary and solved for it by hand. During training, an algorithm uses loss to guide updates to the weights and biases. **Zero loss on this one example does not guarantee accurate outputs on other inputs.** We need to test other examples to see how well the network generalizes.
 
 ## Complete example
 
@@ -93,25 +93,25 @@ Source [examples/loss.js](examples/loss.js)
 ```js
 import { network, squaredError, meanSquaredError } from '../lib/nn.js'
 
-const prediction = 3
-const target = 5
+const scalarOutput = 3
+const desiredValue = 5
 
-console.log('prediction', prediction)
-console.log('target', target)
-console.log('squared error', squaredError(prediction, target))
+console.log('output', scalarOutput)
+console.log('desired', desiredValue)
+console.log('squared error', squaredError(scalarOutput, desiredValue))
 
-console.log('varying predictions')
+console.log('varying outputs')
 
 for (let p = 0; p <= 10; p++) {
-    console.log('prediction', p, 'loss', squaredError(p, target))
+    console.log('output', p, 'loss', squaredError(p, desiredValue))
 }
 
-const predictions = [3, 7, 2]
-const targets = [5, 6, 2]
+const outputs = [3, 7, 2]
+const desiredValues = [5, 6, 2]
 
-console.log('predictions', predictions)
-console.log('targets', targets)
-console.log('mean squared error', meanSquaredError(predictions, targets))
+console.log('outputs', outputs)
+console.log('desired outputs', desiredValues)
+console.log('mean squared error', meanSquaredError(outputs, desiredValues))
 
 const inputs = [1, 2, 3]
 
@@ -164,23 +164,23 @@ deno run examples/loss.js
 ```
 
 ```text
-prediction 3
-target 5
+output 3
+desired 5
 squared error 4
-varying predictions
-prediction 0 loss 25
-prediction 1 loss 16
-prediction 2 loss 9
-prediction 3 loss 4
-prediction 4 loss 1
-prediction 5 loss 0
-prediction 6 loss 1
-prediction 7 loss 4
-prediction 8 loss 9
-prediction 9 loss 16
-prediction 10 loss 25
-predictions [ 3, 7, 2 ]
-targets [ 5, 6, 2 ]
+varying outputs
+output 0 loss 25
+output 1 loss 16
+output 2 loss 9
+output 3 loss 4
+output 4 loss 1
+output 5 loss 0
+output 6 loss 1
+output 7 loss 4
+output 8 loss 9
+output 9 loss 16
+output 10 loss 25
+outputs [ 3, 7, 2 ]
+desired outputs [ 5, 6, 2 ]
 mean squared error 1.6666666666666667
 network inputs [ 1, 2, 3 ]
 network output [ 1.5 ]
@@ -203,4 +203,4 @@ No Deno permissions are required.
 
 ## Next chapter
 
-In **Chapter 12: Gradient Descent**, we will use the slope of the loss to decide which way to adjust a weight and take repeated steps toward lower loss.
+In [Chapter 12: Gradient Descent](gradient.md), we will use the slope of the loss to decide which way to adjust a weight and take repeated steps toward lower loss.

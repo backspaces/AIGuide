@@ -1763,3 +1763,180 @@ Emphasize that zero loss for this single example does not necessarily mean the n
 ### Results
 
 Added and linked [Chapter 11](loss.md), with six worked experiments, three SVG illustrations, and the verified source and Deno output. The chapter explains the nested weight reference, the optimal weight calculation, floating-point differences, and why zero loss on one example does not establish generalization. All eleven examples ran in Deno. The existing JavaScript is included as written.
+
+## Chapter 12: Gradient Descent
+
+**Date** December 9, 2026
+
+**Purpose** Explain numerical gradients and use a reusable training loop to adjust one network parameter.
+
+### Original prompt
+
+````text
+We are ready to complete and publish Chapter 12: Gradient Descent of our AI Field Guide (AIGuide).
+
+The current `examples/gradient.js` has been successfully tested with Deno. The existing `gradient.md` contains the introductory material but needs to be completed.
+
+As always, favor clarity over efficiency, plain JavaScript, Deno, no external dependencies, and small, understandable functions.
+
+### 1. Finalize the JavaScript
+
+Review `examples/gradient.js`.
+
+Move our two reusable functions into `lib/nn.js` and export them:
+
+```js
+gradient(problem, parameter, delta)
+gradientDescent(problem, parameter, settings)
+```
+
+Update the imports in `examples/gradient.js`.
+
+Preserve the existing experiments and their educational progression. Do not introduce new abstractions or change the algorithms unnecessarily.
+
+Our three objects are an important part of the design:
+
+- `problem`: inputs, layers, desired
+- `parameter`: values, index
+- `settings`: delta, learningRate, tolerance, maxSteps
+
+Explain that the parameter's `values` array is a reference to an actual weight or bias array within the network.
+
+### 2. Complete gradient.md
+
+Preserve the existing introduction and extend the chapter to cover:
+
+- The purpose of training a neural network.
+- Our network's eight weights and three biases.
+- Selecting one parameter while keeping the remaining ten fixed.
+- Estimating a gradient using a small change, delta.
+- Calculating the first gradient descent update.
+- Repeated gradient descent.
+- The effects of different values of delta.
+- The effects of different learning rates, including slow convergence, rapid convergence, oscillation, and divergence.
+- Extracting our reusable gradient and gradientDescent functions.
+- Simplifying their interfaces using the three JavaScript objects.
+- Automatic stopping using a loss tolerance and a maximum number of steps.
+- Training a weight and training a bias using exactly the same functions and settings.
+
+Explain that our gradient is a numerical approximation using forward finite differences. A smaller delta generally improves the approximation in this example, although excessively small values can cause floating-point problems.
+
+Explain why we need maxSteps even when we have a tolerance.
+
+Include readable code snippets, clickable relative links to the source files, and representative console output.
+
+### 3. Include our verified experimental results
+
+Initial network:
+
+- Inputs: `[1, 2, 3]`
+- Hidden layer outputs: `[0.4, 1.6]`
+- Output: `[1.5]`
+- Desired: `[2]`
+- Loss: `0.25`
+
+First gradient estimate:
+
+- Original weight: `0.8`
+- Delta: `0.001`
+- Perturbed weight: `0.801`
+- Perturbed output: `1.5016`
+- Perturbed loss: `0.24840256`
+- Estimated gradient: `-1.59744`
+
+First gradient descent update:
+
+- Learning rate: `0.1`
+- Updated weight: `0.959744`
+- Updated output: `1.7555904`
+- Updated loss: `0.05973605257214`
+
+Final training settings:
+
+```js
+const settings = {
+    delta: 0.001,
+    learningRate: 0.1,
+    tolerance: 0.000001,
+    maxSteps: 1000,
+}
+```
+
+Final results:
+
+| Quantity | Weight experiment | Bias experiment |
+|---|---:|---:|
+| Initial parameter | 0.8 | 0.1 |
+| Optimal parameter | 1.1125 | 0.6 |
+| Learned parameter | 1.1118833801076893 | 0.5990053191603018 |
+| Initial output | 1.5 | 1.5 |
+| Desired output | 2 | 2 |
+| Final output | 1.9990134081723028 | 1.9990053191603017 |
+| Adjustments | 11 | 31 |
+| Final loss | 9.733634344789514e-7 | 9.893899728629877e-7 |
+
+Explain that both experiments start with the same original network. We restore the weight before training the bias.
+
+Earlier experiments also demonstrated:
+
+- Delta 0.01 produces a less accurate gradient approximation than delta 0.001 in our example.
+- Learning rate 0.01 converges slowly.
+- Learning rate 0.1 converges steadily.
+- Learning rate 0.2 converges rapidly with small oscillations.
+- Learning rate 0.4 diverges in our observed experiment.
+
+Reproduce these experiments if needed to verify numerical results and generate diagrams. Do not invent console output.
+
+### 4. Create SVG illustrations
+
+Follow the visual style of our previous chapters. Place SVG files in `images/`.
+
+Suggested illustrations:
+
+- Our neural network showing inputs, weights, biases, and outputs, highlighting the adjustable weight.
+- Estimating the gradient using two nearby points on the loss curve.
+- Successive gradient descent steps along the loss curve.
+- Comparing different learning rates.
+- Comparing weight training and bias training, plotting loss against training steps.
+
+Use actual experimental data where appropriate. Clearly label axes, values, and parameters. Make sure the diagrams are readable on GitHub and GitHub Pages.
+
+### 5. Standardize terminology
+
+We prefer `output` and `desired` over `prediction` and `target` when discussing our numerical neural network examples.
+
+Update the argument names in `squaredError()` and `meanSquaredError()` in `lib/nn.js` accordingly.
+
+Review `loss.md`, `examples/loss.js`, and `gradient.md` for consistency.
+
+Do not change the underlying mathematics. The term next-token prediction is still appropriate when discussing language models.
+
+### 6. Prepare for Chapter 13
+
+Conclude Chapter 12 by explaining our remaining limitations:
+
+- We are training only one parameter at a time.
+- Numerical gradient estimation requires additional network evaluations.
+- We are using only one training example.
+- Backpropagation efficiently computes gradients for all the network's parameters.
+
+Keep the actual implementation of backpropagation for Chapter 13.
+
+### 7. Verify and publish
+
+- Run every existing JavaScript example with Deno.
+- Verify that moving the functions into lib/nn.js preserves our results.
+- Verify both automatic stopping experiments.
+- Check Markdown links, code snippets, SVG references, and navigation.
+- Update README.md and chapter navigation as necessary.
+- Record this prompt and your results in prompts.md, following our established practice.
+- Commit and push the completed chapter to GitHub.
+
+Report the files changed, diagrams created, test results, any problems encountered, and the commit hash.
+
+Keep the chapter consistent with the educational style of our previous chapters. Our goal is to understand every line of code, not to build the most efficient neural network library.
+````
+
+### Results
+
+Completed [Chapter 12](gradient.md), added five SVGs, and moved the two training helpers into [lib/nn.js](lib/nn.js). The gradient example output matched exactly before and after the move. The weight and bias reached the requested tolerance after 11 and 31 updates. Separate Deno runs confirmed the delta estimates and learning-rate behavior, including widening oscillations and an eventual ReLU plateau at rate 0.4. Updated loss terminology, example listings, links, and navigation. All twelve examples ran successfully.
