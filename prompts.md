@@ -2116,3 +2116,192 @@ Include the complete current backprop.js listing and actual Deno output.
 ### Results
 
 Started [Chapter 13](backprop.md) with the existing single-neuron example, its derivatives, and two SVGs. The forward-pass example gives an output of 1.1 and a loss of approximately 0.81. Deno reported the same value of `-3.5999999999999996` for both weight derivatives. Added the loss comparison to Chapter 11 and the distinction between loss and its derivative to Chapter 12. Linked the work-in-progress chapter from the README and Chapter 12. The example was included as written.
+
+## Chapter 13: Training One and Two Neurons
+
+**Date** December 10, 2026
+
+**Purpose** Extend the chain-rule example to multiple parameter updates and explain how one loss supplies a gradient to hidden neurons.
+
+### Original prompt
+
+````text
+Continue Chapter 13: Backpropagation in AIGuide.
+
+
+
+Read the current `backprop.md` and both JavaScript examples:
+
+- `examples/backprop.js`
+- `examples/backprop-network.js`
+
+Preserve the existing chapter content and extend it with the following material.
+
+## 7. The Bias Gradient
+
+Explain the derivative of output with respect to bias and why it is always 1 in our simplified neuron.
+
+
+
+Show how the chain rule gives:
+```javascript
+const biasGradient = lossGradient * 1
+```
+
+Explain how we reuse lossGradient when calculating both parameter gradients.
+
+## 8. Updating Both Parameters
+
+Explain how gradient descent uses the gradients calculated by backpropagation.
+
+
+
+Show the single-neuron experiment using a learning rate of 0.05.
+
+
+
+Include a before-and-after table showing the weight, bias, output and loss.
+
+
+
+Explain why we calculate all gradients before updating any parameters.
+
+## 9. Repeated Training
+
+Explain our single-neuron training loop.
+
+
+
+Create an SVG showing the decreasing loss over ten training steps.
+
+
+
+Explain the three stages of each training iteration:
+
+- Forward pass
+- Backpropagation
+- Gradient descent
+
+## 10. The Input Gradient
+
+Explain the three local derivatives of:
+```javascript
+const output = input * weight + bias
+```
+
+Include a table showing the derivatives with respect to weight, bias and input.
+
+
+
+Explain the three combined derivatives:
+```javascript
+const weightGradient = lossGradient * input
+const biasGradient = lossGradient * 1
+const inputGradient = lossGradient * weight
+```
+
+Explain that we use weight and bias gradients to update parameters, whereas we use the input gradient to propagate information backward to previous neurons.
+
+
+
+We do not update the original training input.
+
+## 11. Two Neurons in Sequence
+
+Introduce `examples/backprop-network.js`.
+
+
+
+Explain its forward pass, using our actual numerical values.
+
+
+
+Create an SVG showing the two neurons, their weights, biases, outputs and final loss.
+
+
+
+Emphasize that the output of the first neuron is the input of the second neuron.
+
+## 12. Why We Need Only One Loss
+
+This is an especially important section.
+
+
+
+Explain that we have a desired value for the final output but no desired value for the hidden neuron's output.
+
+
+
+Show how substituting output2 gives:
+```javascript
+const loss = (output1 * weight2 + bias2 - desired) ** 2
+```
+
+Differentiate this expression with respect to output1 and show how it simplifies to:
+```javascript
+const output1Gradient = lossGradient * weight2
+```
+
+Emphasize that we do not need a separate loss for the hidden neuron. We only need to know how its output affects the final loss.
+
+
+
+Include this observation:
+
+
+
+We specify what the network should accomplish, not how its individual neurons should accomplish it.
+
+## 13. Backpropagation Through Both Neurons
+
+Explain the backward calculation through Neuron 2 followed by Neuron 1.
+
+
+
+Show all four parameter gradients and their numerical values.
+
+
+
+Create an SVG showing the forward pass and the backward propagation of gradients through both neurons.
+
+## 14. Training the Two-Neuron Network
+
+Explain the simultaneous update of all four parameters.
+
+
+
+Include before-and-after tables for the parameters, outputs and loss.
+
+
+
+Explain the repeated training loop and create an SVG showing the decreasing loss.
+
+## 15. What We Have Accomplished
+
+Compare our three experiments:
+
+| Example             | Gradient calculation | Parameters trained |
+| ------------------- | -------------------- | ------------------ |
+| gradient.js         | Numerical estimation | One at a time      |
+| backprop.js         | Backpropagation      | Two together       |
+| backprop-network.js | Backpropagation      | Four together      |
+
+Explain that we have deliberately omitted activation functions and kept the calculations explicit rather than introducing arrays or reusable functions.
+
+## Requirements
+
+- Run both JavaScript examples with Deno.
+- Verify all numerical results.
+- Include the complete current source code and console output for both examples.
+- Preserve existing educational content and diagrams.
+- Use clickable relative links to source files and chapters.
+- Store new SVG diagrams in `images/`.
+- Keep Chapter 13 marked as a work in progress.
+- Do not introduce activation functions or new library functions yet.
+- Record this complete prompt and a summary of the results in `prompts.md`.
+- Commit and push to GitHub.
+````
+
+### Results
+
+Extended [Chapter 13](backprop.md) through two-neuron training, including the single-loss explanation, four new SVGs, and both complete scripts and console outputs. Verified the gradients, first updates, and ten decreasing logged losses per script in Deno. The chapter remains a work in progress, and both JavaScript examples are included as written.
