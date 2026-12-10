@@ -4,6 +4,8 @@ Understanding artificial intelligence from the ground up using JavaScript and De
 
 Our goal is to understand how language models work by building small, readable examples from scratch. We favor clarity over efficiency and initially use no external libraries.
 
+**[Summary: What We've Learned So Far](summary.md)** — a living overview of our progress.
+
 ## Chapters
 
 1. [Characters and Bytes](bytes.md) — representing text as numbers.

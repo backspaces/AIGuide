@@ -2305,3 +2305,45 @@ Explain that we have deliberately omitted activation functions and kept the calc
 ### Results
 
 Extended [Chapter 13](backprop.md) through two-neuron training, including the single-loss explanation, four new SVGs, and both complete scripts and console outputs. Verified the gradients, first updates, and ten decreasing logged losses per script in Deno. The chapter remains a work in progress, and both JavaScript examples are included as written.
+
+## Publishing the Living Summary
+
+**Date** December 10, 2026
+
+**Purpose** Review and publish the unnumbered summary of our progress and verify its illustrations.
+
+### Original prompt
+
+```text
+We've created a living summary of our progress in AIGuide.
+
+
+
+The new files are:
+
+- `summary.md`
+- `images/summary-network.svg`
+- `images/summary-training.svg`
+- `images/summary-learning.svg`
+
+Please:
+
+1. Verify that all four files are present.
+2. Review `summary.md` for technical accuracy.
+3. Verify that the three SVGs render correctly and that all relative links are valid.
+4. Preserve the existing text, organization and illustrations unless corrections are necessary.
+5. Add a prominent link to `summary.md` near the top of `README.md`, titled "Summary: What We've Learned So Far".
+6. Treat the summary as a living document, not a numbered chapter.
+7. Record this complete prompt and a summary of the results in `prompts.md`.
+8. Commit and push to GitHub.
+
+Report any corrections, changes or verification problems.
+
+
+
+Do not modify the existing chapters or JavaScript examples.
+```
+
+### Results
+
+Verified all four files and all relative links in the summary and README. Rendered and inspected the three SVGs with macOS Quick Look after thumbnail generation initially failed inside the sandbox. Clarified the scope of the experiments, how weights can be initialized, the roles of gradients and inference, and how generalization is evaluated. Preserved the summary's organization and original illustrations. Added the unnumbered [summary link](summary.md) near the top of the README.
