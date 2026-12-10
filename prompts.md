@@ -1940,3 +1940,179 @@ Keep the chapter consistent with the educational style of our previous chapters.
 ### Results
 
 Completed [Chapter 12](gradient.md), added five SVGs, and moved the two training helpers into [lib/nn.js](lib/nn.js). The gradient example output matched exactly before and after the move. The weight and bias reached the requested tolerance after 11 and 31 updates. Separate Deno runs confirmed the delta estimates and learning-rate behavior, including widening oscillations and an eventual ReLU plateau at rate 0.4. Updated loss terminology, example listings, links, and navigation. All twelve examples ran successfully.
+
+## Chapter 13: Starting Backpropagation
+
+**Date** December 10, 2026
+
+**Purpose** Introduce the chain rule using the derivative of one neuron's loss with respect to its weight.
+
+### Original prompt
+
+````text
+Start Chapter 13 of AIGuide: Backpropagation.
+
+
+
+Create `backprop.md` as a work-in-progress chapter accompanying the current `examples/backprop.js`.
+
+
+
+We are developing this chapter incrementally. Do not implement additional backpropagation functionality yet.
+
+
+
+Include the following sections:
+
+## 1. From Gradient Descent to Backpropagation
+
+Explain the distinction between:
+
+- Forward pass: calculate the output and loss.
+- Backpropagation: calculate the gradients.
+- Gradient descent: update the parameters.
+
+Explain the difference between estimating gradients numerically, as in Chapter 12, and calculating derivatives directly.
+
+## 2. Why Squared Error?
+
+Explain why we square the error rather than simply subtracting the desired value from the output.
+
+
+
+Compare signed error, absolute error and squared error using a table with desired = 2 and outputs from 0 through 5.
+
+
+
+Explain the three advantages of squared error:
+
+- Nonnegative loss.
+- Greater penalties for large errors.
+- A smooth derivative that approaches zero near the desired output.
+
+Create `images/squared-vs-absolute-error.svg` showing both loss functions, with desired = 2.
+
+
+
+Also add this explanation and diagram to Chapter 11, `loss.md`, where appropriate.
+
+## 3. Our Simplified Neuron
+
+Use our actual example:
+
+- input = 2
+- weight = 0.5
+- bias = 0.1
+- desired = 2
+- output = 1.1
+- loss = 0.81
+
+Explain that we have deliberately omitted the activation function for now.
+
+## 4. Understanding the Derivatives
+
+Explain each expression and what variable it is differentiated with respect to.
+
+
+
+Include a table containing:
+
+
+
+Expression: (output - desired) \*\* 2\
+With respect to: output\
+Derivative: 2 \* (output - desired)\
+Variable: lossGradient
+
+
+
+Expression: input \* weight + bias\
+With respect to: weight\
+Derivative: input\
+Variable: outputGradient
+
+
+
+Expression: (input \* weight + bias - desired) \*\* 2\
+With respect to: weight\
+Derivative: 2 \* (input \* weight + bias - desired) \* input\
+Variable: weightGradient
+
+
+
+Explain partial derivatives and why the other variables are held constant.
+
+
+
+Explain the analogy between output = input \* weight + bias and the straight-line equation y = mx + b.
+
+## 5. The Chain Rule for Composite Functions
+
+Introduce the standard mathematical notation:
+
+
+
+If f(x) = h(g(x)), then f'(x) = h'(g(x)) \* g'(x).
+
+
+
+Translate this notation into simple JavaScript functions g(), h(), f(), dg(), dh() and df().
+
+
+
+Explain how substituting the output expression into the loss expression gives:
+```javascript
+const loss = (input * weight + bias - desired) ** 2
+```
+
+This is the complete expression whose derivative with respect to weight we are calculating.
+
+
+
+Show how its derivative simplifies to:
+```lua
+2 * (output - desired) * input
+```
+
+And therefore:
+```javascript
+const weightGradient = lossGradient * outputGradient
+```
+
+Emphasize the distinction between local derivatives and the combined derivative.
+
+
+
+Create `images/chain-rule.svg` illustrating the forward calculation and backward derivatives using our actual numerical values.
+
+## 6. Verifying the Chain Rule
+
+Explain the directGradient experiment in our current JavaScript example.
+
+
+
+Show that weightGradient and directGradient both produce approximately -3.6.
+
+
+
+Include the complete current backprop.js listing and actual Deno output.
+
+## Additional requirements
+
+- Follow the educational style of our existing chapters.
+- Use readable mathematical notation and plain JavaScript.
+- Include the diagrams using relative Markdown image links.
+- Update gradient.md to explain the distinction between loss and its derivative.
+- Update README.md with Chapter 13, marked as in progress.
+- Add a clickable Next Chapter link from gradient.md to backprop.md.
+- Include clickable links to the relevant chapters and source files.
+- Preserve all existing educational content.
+- Run examples/backprop.js with Deno and verify the results.
+- Do not add new library functions yet.
+- Record this complete prompt and a summary of the results in prompts.md.
+- Commit and push to GitHub.
+````
+
+### Results
+
+Started [Chapter 13](backprop.md) with the existing single-neuron example, its derivatives, and two SVGs. The forward-pass example gives an output of 1.1 and a loss of approximately 0.81. Deno reported the same value of `-3.5999999999999996` for both weight derivatives. Added the loss comparison to Chapter 11 and the distinction between loss and its derivative to Chapter 12. Linked the work-in-progress chapter from the README and Chapter 12. The example was included as written.

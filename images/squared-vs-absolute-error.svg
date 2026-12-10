@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405" viewBox="0 0 720 405" role="img" aria-labelledby="title">
+  <title id="title">Absolute and squared error at desired output 2</title>
+  <rect width="100%" height="100%" rx="12" fill="#fff"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#243247">
+    <text x="360" y="34" text-anchor="middle" font-size="20">Comparing loss functions at desired output 2</text>
+    <path d="M90 300 H650 M90 234 H650 M90 168 H650 M90 102 H650" fill="none" stroke="#dbe3ed"/>
+    <path d="M90 80 V300 H650" fill="none" stroke="#64748b" stroke-width="2"/>
+    <path d="M314 96 V300" fill="none" stroke="#64748b" stroke-dasharray="5 5"/>
+    <path d="M90 256 L314 300 L650 234" fill="none" stroke="#15803d" stroke-width="3"/>
+    <path d="M90 212 Q202 300 314 300 Q482 300 650 102" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="314" cy="300" r="5" fill="#243247"/>
+    <g text-anchor="end">
+      <text x="78" y="305">0</text>
+      <text x="78" y="239">3</text>
+      <text x="78" y="173">6</text>
+      <text x="78" y="107">9</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="90" y="323">0</text>
+      <text x="202" y="323">1</text>
+      <text x="314" y="323">2</text>
+      <text x="426" y="323">3</text>
+      <text x="538" y="323">4</text>
+      <text x="650" y="323">5</text>
+      <text x="370" y="349">Output</text>
+      <text transform="translate(34 193) rotate(-90)">Loss</text>
+    </g>
+    <path d="M175 376 h25" stroke="#15803d" stroke-width="3"/>
+    <text x="209" y="381">Absolute error</text>
+    <path d="M408 376 h25" stroke="#2563eb" stroke-width="3"/>
+    <text x="442" y="381">Squared error</text>
+  </g>
+</svg>

@@ -16,12 +16,12 @@ Our goal is to understand how language models work by building small, readable e
 8. [Neural Layers](layer.md) — combining neurons that share the same inputs.
 9. [Neural Networks](network.md) — connecting layers and running a forward pass.
 10. [Random Networks](random-networks.md) — initializing networks from their dimensions.
-11. [Loss Functions](loss.md) — measuring prediction error and exploring how one weight affects it.
+11. [Loss Functions](loss.md) — measuring output error and exploring how one weight affects it.
 12. [Gradient Descent](gradient.md) — estimating gradients and training one parameter at a time.
+13. [Backpropagation](backprop.md) — working backward from loss to weight gradients (in progress).
 
 ## Planned chapters
 
-13. Backpropagation
 14. Bigram language models
 15. Attention
 16. Transformers
@@ -44,6 +44,7 @@ deno run examples/bytes.js
 - [random-networks.js](examples/random-networks.js) — initialize a random network and inspect each layer’s output.
 - [loss.js](examples/loss.js) — calculate squared error and MSE, then measure how a weight changes network loss.
 - [gradient.js](examples/gradient.js) — estimate a gradient and train a single weight or bias.
+- [backprop.js](examples/backprop.js) — verify the chain rule for a single neuron.
 
 ## Reusable Modules
 

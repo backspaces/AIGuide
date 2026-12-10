@@ -22,6 +22,27 @@ The first loop keeps `desiredValue = 5` and runs `p` from 0 to 10, inclusive. Th
 
 ![The squared error parabola for outputs 0 through 10, with its minimum at the desired value of 5.](images/loss-prediction.svg)
 
+### Why square the error?
+
+Let the signed error be `output - desired`. A negative value tells us the output is too low. If we sum signed errors, a low output and an equally high output can cancel even though both miss the desired value. Absolute and squared error both measure the size of the miss.
+
+| Output | Signed error | Absolute error | Squared error |
+|---:|---:|---:|---:|
+| 0 | −2 | 2 | 4 |
+| 1 | −1 | 1 | 1 |
+| 2 | 0 | 0 | 0 |
+| 3 | 1 | 1 | 1 |
+| 4 | 2 | 2 | 4 |
+| 5 | 3 | 3 | 9 |
+
+With a desired value of `2`, the table shows three useful properties of squared error:
+
+- **Nonnegative loss.** Squaring removes the sign, so errors on opposite sides cannot cancel.
+- **Greater penalties for large errors.** Doubling the size of an error quadruples squared error. It only doubles absolute error.
+- **A smooth derivative.** The derivative of squared error with respect to output is `2 * (output - desired)`. It approaches zero as the output approaches the desired value. Absolute error has constant slopes on either side and a corner with no derivative at the exact match.
+
+![Absolute error forms a V and squared error forms a smooth parabola, both with zero loss at the desired output of 2.](images/squared-vs-absolute-error.svg)
+
 ## 3. Mean squared error for vectors
 
 ```js

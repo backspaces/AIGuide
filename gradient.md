@@ -68,6 +68,8 @@ Our focus here is the gradient and the learning rate. The next chapter will intr
 
 ## Estimating the gradient
 
+Loss tells us how far the current output is from the desired value according to the loss function. Its derivative with respect to a weight tells us how quickly that loss changes when the weight changes. Loss is nonnegative here, while its derivative can be negative, zero, or positive. The sign of the derivative tells us which way to move locally to reduce the loss.
+
 We can measure the local slope by changing the weight slightly and running another forward pass. This is a **forward finite difference**. If `L(w)` is the loss at weight `w`, we estimate its gradient with `(L(w + delta) − L(w)) / delta`. The numerator is the change in loss, and the denominator is the change in weight.
 
 ```js
@@ -268,4 +270,4 @@ The small extra digits arise because JavaScript stores numbers in binary floatin
 
 ## Next chapter
 
-We trained one parameter at a time on one example. A forward finite difference needs an additional network evaluation for each parameter perturbation, which becomes costly when there are many parameters. In **Chapter 13: Backpropagation**, we will see how to compute gradients for all the network's parameters efficiently by working backward through its layers.
+We trained one parameter at a time on one example. A forward finite difference needs an additional network evaluation for each parameter perturbation, which becomes costly when there are many parameters. In [Chapter 13: Backpropagation](backprop.md), we will see how to compute gradients for all the network's parameters efficiently by working backward through its layers.
