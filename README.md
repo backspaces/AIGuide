@@ -6,6 +6,8 @@ Our goal is to understand how language models work by building small, readable e
 
 **[Summary: What We've Learned So Far](summary.md)** — a living overview of our progress.
 
+**[Learning: Putting It All Together](learning-summary.md)** — a reference for the neural-network training cycle.
+
 ## Chapters
 
 1. [Characters and Bytes](bytes.md) — representing text as numbers.

@@ -2388,3 +2388,56 @@ Record this prompt and its results in prompts.md, then commit and push to GitHub
 ### Results
 
 Moved the three derivative helpers alongside their activations in [lib/nn.js](lib/nn.js) and grouped the demonstration loops at the start of the example. Added a [Chapter 13 companion](backprop-activation.md) with the complete listing, four SVGs, and actual output for all three activation choices. ReLU's zero slope left both parameters unchanged at the given starting point. Sigmoid and tanh reduced loss after one update. Tanh remains the saved choice. All examples ran successfully with Deno.
+
+## Learning: Putting It All Together
+
+**Date** December 11, 2026
+
+**Purpose** Bring the concepts, examples, and reusable functions for neural-network training into one reference.
+
+### Original prompt
+
+```text
+Create a new reference chapter, learning-summary.md, titled "Learning: Putting It All Together".
+
+
+
+This is a summary of everything we have learned about neural network training so far, not a new programming exercise.
+
+
+
+Include:
+
+1. A glossary explaining weights, biases, preactivation, activation, forward propagation, loss, derivatives, gradients, the chain rule, backpropagation, gradient descent and training.
+2. An SVG diagram showing the complete training cycle:
+   - Training data
+   - Forward propagation
+   - Loss calculation
+   - Backpropagation
+   - Gradient descent
+   - Repeat with updated parameters
+3. Emphasize the distinction between backpropagation, which calculates gradients, and gradient descent, which uses gradients to update parameters.
+4. A table summarizing our progression through loss.js, gradient.js, backprop.js, backprop-network.js and backprop-activation.js, with clickable relative links to their examples and corresponding chapters.
+5. A concise reference table of ReLU, sigmoid and tanh, their derivatives, output ranges and important properties.
+6. The numerical comparison of the three activation functions from backprop-activation.md, using the verified results.
+7. A summary of the reusable functions we have developed in lib/nn.js.
+8. A brief preview of our next step: backpropagation through layers containing multiple neurons and multiple inputs.
+
+Keep the summary concise and readable. Use existing diagrams where appropriate rather than duplicating them.
+
+
+
+Add a prominent link to the summary in README.md and a link at the end of backprop-activation.md. Treat this as a reference chapter rather than renumbering our existing chapters.
+
+
+
+Do not modify any JavaScript.
+
+
+
+Verify all links, record the prompt and results in prompts.md, then commit and push to GitHub.
+```
+
+### Results
+
+Added [Learning: Putting It All Together](learning-summary.md) as an unnumbered reference and linked it from the README and the activation companion. Extended the existing training-cycle SVG to show the training data and the return to the forward pass with updated parameters. Verified the relative links and heading anchors, the activation comparison against the existing verified table, and the coverage of all `lib/nn.js` exports. JavaScript was unchanged.

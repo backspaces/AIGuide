@@ -245,3 +245,5 @@ updated loss 0.25004242002244453
 ```
 
 [Continue to the Chapter 14 preview](backprop.md#next-chapter).
+
+[Learning: Putting It All Together](learning-summary.md) summarizes the training cycle and the experiments so far.
