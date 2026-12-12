@@ -563,3 +563,11 @@ final bias1 0.2194375896416127
 final weight2 0.9768501640795162
 final bias2 0.34210166081418963
 ```
+
+## Next section
+
+In [Backpropagation Through Activation Functions](backprop-activation.md), we add the activation's local slope to the chain rule and compare three single-neuron updates.
+
+## Next chapter
+
+In **Chapter 14: Bigram Language Models**, we will use pairs of neighboring tokens to begin modeling what comes next.

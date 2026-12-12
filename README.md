@@ -20,7 +20,7 @@ Our goal is to understand how language models work by building small, readable e
 10. [Random Networks](random-networks.md) — initializing networks from their dimensions.
 11. [Loss Functions](loss.md) — measuring output error and exploring how one weight affects it.
 12. [Gradient Descent](gradient.md) — estimating gradients and training one parameter at a time.
-13. [Backpropagation](backprop.md) — working backward from loss to weight gradients (in progress).
+13. [Backpropagation](backprop.md) — working backward from loss to weight gradients (in progress). See also [Backpropagation Through Activation Functions](backprop-activation.md).
 
 ## Planned chapters
 
@@ -47,12 +47,13 @@ deno run examples/bytes.js
 - [loss.js](examples/loss.js) — calculate squared error and MSE, then measure how a weight changes network loss.
 - [gradient.js](examples/gradient.js) — estimate a gradient and train a single weight or bias.
 - [backprop.js](examples/backprop.js) — verify the chain rule for a single neuron.
+- [backprop-activation.js](examples/backprop-activation.js) — compare one gradient descent update with ReLU, sigmoid, and tanh.
 
 ## Reusable Modules
 
 - [lib/bpe.js](lib/bpe.js) — lists and counts adjacent token pairs, selects the best pair, applies merges, and learns merge rules.
 - [lib/math.js](lib/math.js) — adds and scales vectors, computes dot products, transposes and multiplies matrices, creates random vectors and matrices, and computes magnitudes and cosine similarity.
-- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions plus functions for a single neuron, dense layers, forward passes, random initialization, squared error, mean squared error, numerical gradients, and gradient descent.
+- [lib/nn.js](lib/nn.js) — exports the ReLU, sigmoid, and tanh activation functions and their derivatives, plus functions for a single neuron, dense layers, forward passes, random initialization, squared error, mean squared error, numerical gradients, and gradient descent.
 
 ## Directory structure
 

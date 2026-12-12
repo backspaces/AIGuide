@@ -2347,3 +2347,44 @@ Do not modify the existing chapters or JavaScript examples.
 ### Results
 
 Verified all four files and all relative links in the summary and README. Rendered and inspected the three SVGs with macOS Quick Look after thumbnail generation initially failed inside the sandbox. Clarified the scope of the experiments, how weights can be initialized, the roles of gradients and inference, and how generalization is evaluated. Preserved the summary's organization and original illustrations. Added the unnumbered [summary link](summary.md) near the top of the README.
+
+## Chapter 13: Backpropagation Through Activations
+
+**Date** December 11, 2026
+
+**Purpose** Show how activation derivatives change the backward pass and compare three activations from identical initial parameters.
+
+### Original prompt
+
+```text
+Complete our backpropagation through activation functions example.
+
+1. Move reluDerivative, sigmoidDerivative and tanhDerivative from examples/backprop-activation.js into lib/nn.js and export them. Place each derivative alongside its corresponding activation function.
+2. Update the imports in examples/backprop-activation.js.
+3. Move the three activation demonstration loops together at the beginning of the example, in the order ReLU, sigmoid, tanh.
+4. Preserve the existing forward pass, backward pass, gradient descent and logging. Keep tanh as the selected activation.
+5. Create backprop-activation.md, explaining:
+   - Preactivation z.
+   - The three activation derivatives.
+   - The additional chain rule step introduced by activation functions.
+   - The dying ReLU problem.
+   - Selecting activation and activationDerivative as functions.
+   - Comparing gradient descent with ReLU, sigmoid and tanh using identical initial values.
+6. Include SVG illustrations of the three activation functions and their derivatives, and a diagram showing the forward and backward passes.
+7. Run the example with each activation function and document the actual console results. Restore tanh as the default afterward.
+8. Include the complete final JavaScript listing and clickable relative links. Update README.md and chapter navigation.
+
+Preserve our educational style: simple JavaScript, readable code, numerical examples and explanations of every new concept.
+
+
+
+Verify that all existing examples still work with Deno.
+
+
+
+Record this prompt and its results in prompts.md, then commit and push to GitHub.
+```
+
+### Results
+
+Moved the three derivative helpers alongside their activations in [lib/nn.js](lib/nn.js) and grouped the demonstration loops at the start of the example. Added a [Chapter 13 companion](backprop-activation.md) with the complete listing, four SVGs, and actual output for all three activation choices. ReLU's zero slope left both parameters unchanged at the given starting point. Sigmoid and tanh reduced loss after one update. Tanh remains the saved choice. All examples ran successfully with Deno.
